@@ -181,32 +181,12 @@ const ME = {
   resume:'#',
 };
 const PROJECTS = [
-  { title:'Pinch', kind:'applied ai', icon:'assets/pinch-icon.png',
-    category:'Applied AI · Course project', tagline:'Recipes you can trust, straight from cooking shorts.', tags:'Web app · LLM pipeline · Product design',
-    role:'PM & designer', when:'Oct – Dec 2026', team:'2 engineers', stack:'Figma · Node.js · GPT-4.1',
-    platform:'Web app (live demo)',
-    tools:[['Design','Figma · 14 screens · PRD · cost model'],['AI pipeline','Node.js · Whisper · frame OCR · GPT-4.1 (strict JSON)'],['Evaluation','36-video hand-labeled set · few-shot retrieval']],
-    lead:'Turns cooking shorts into recipes you can trust. Every amount shows whether it came from the video or is an AI estimate.',
-    problem:'Cooking shorts move fast. Amounts are spoken once, flashed on screen, or never said at all. Most recipe tools quietly fill the gaps, so you can’t tell which numbers are real.',
-    overview:'Paste a Shorts link. Pinch reads the captions, the speech, and the text on screen, then writes a recipe. Every amount carries a tag: On-screen, Voice, or Pinch estimate.',
-    keys:[
-      ['One rule for every screen','I designed all 14 screens in Figma around one rule: always show where an amount came from. Estimates get a pink dashed badge, kept apart from what the video actually said.'],
-      ['The pipeline','Captions, Whisper speech-to-text, and frame OCR feed GPT-4.1 with a strict JSON schema, at about $0.01 per video.'],
-      ['Measuring, not guessing','We hand-labeled 36 videos and scored every prompt change against them. That’s how we found the English bug: the model was writing English recipes in Korean.'],
-      ['A home worth coming back to','The mid-demo review said first-time users had no link to paste and no reason to return. I redesigned the home with recommendations and moved sign-in to the moment you save.'],
-    ],
-    feedback:'In a demo pre-run, a voice-only video came back with 0 of 7 amounts, because we left unknown amounts blank.',
-    change:'Blanks became a labelled “Pinch estimate” badge, kept apart from amounts in the video. Added few-shot examples.',
-    result:'Ingredient recall 50.8% → 79.1%. Amount accuracy 43.2% → 66.7%.',
-    stats:[['79.1%','ingredient recall','from 50.8%'],['66.7%','amount accuracy','from 43.2%'],['65.6%','English recall','from 11.5%']],
-    reflection:'The hardest question wasn’t technical. It was where we should differ from other recipe apps, and how to make that feel obvious without explaining it. Our answer was one visible rule: show where every amount came from. Launching taught me the other half. We promoted Pinch on Instagram, TikTok, and YouTube, and I learned that getting found matters as much as getting built. Next time I’d plan for it from day one.',
-    links:[['Live demo','https://applied-ai-five.vercel.app']] },
   { title:'DecisionBridge', kind:'cloud · aws', icon:'assets/decisionbridge-icon.svg',
     category:'Cloud computing · AWS SA proposal to dSPACE SIMPHERA', tagline:'Turning a failed self-driving simulation into a case the next engineer can replay.', tags:'AWS architecture · AI agents · Working demo',
-    role:'Research lead & developer', when:'Oct – Dec 2026', team:'2 engineers', stack:'AWS · CARLA · Python',
+    role:'Research lead & solution designer', when:'Oct – Dec 2026', team:'2 engineers', stack:'AWS · CARLA · Python',
     platform:'AWS architecture for SIMPHERA + local demo',
     tools:[['Cloud (proposed)','S3 · Step Functions · AWS Batch · EKS · ECR'],['Simulation','CARLA · esmini · OpenSCENARIO'],['Demo','Python · FastAPI · pytest']],
-    lead:'Pitched as AWS solutions architects to dSPACE’s SIMPHERA team: when a self-driving test fails in simulation, package it into an Investigation Capsule so the next engineer can replay it and see which module to check first.',
+    lead:'An AWS solutions-architect proposal to dSPACE’s SIMPHERA team, with a working demo that finds the failure moment (41.05 s) in a real CARLA run. Each failed self-driving test becomes an Investigation Capsule the next engineer can replay.',
     problem:'SIMPHERA customers find failures quickly, then spend a long time reproducing them. Logs are huge, simulations aren’t fully deterministic, and context gets lost when the failure is handed to another engineer.',
     overview:'SIMPHERA already runs on AWS, so we proposed failure reproduction and handoff as a SIMPHERA feature. Each failure becomes an Investigation Capsule: the original run, the related logs and graphs, the conditions to reproduce it, and first hypotheses.',
     keys:[
@@ -221,20 +201,40 @@ const PROJECTS = [
     stats:[['41.05 s','failure moment','found in a real CARLA run'],['P0–P2','stages working','in the local demo'],['0','runs without approval','developers stay in charge']],
     reflection:'We pivoted several times inside the same theme, and each pivot widened what I understood. Ending up in self-driving software, a field I’d never touched, was the most interesting part. Besides leading the research, I built parts of the prototype. What I’m proudest of is pinning down exactly where engineers get stuck in a handoff, and building the solution outward from that one point.',
     links:[] },
+  { title:'Pinch', kind:'applied ai', icon:'assets/pinch-icon.png',
+    category:'Applied AI · Course project', tagline:'Recipes you can trust, straight from cooking shorts.', tags:'Web app · LLM pipeline · Product design',
+    role:'PM & designer', when:'Oct – Dec 2026', team:'2 engineers', stack:'Figma · Node.js · GPT-4.1',
+    platform:'Web app (live demo)',
+    tools:[['Design','Figma · 14 screens · PRD · cost model'],['AI pipeline','Node.js · Whisper · frame OCR · GPT-4.1 (strict JSON)'],['Evaluation','36-video hand-labeled set · few-shot retrieval']],
+    lead:'Ingredient recall 50.8% → 79.1%, at about $0.01 per video. Pinch turns cooking shorts into recipes you can trust: every amount shows whether it came from the video or is an AI estimate.',
+    problem:'Cooking shorts move fast. Amounts are spoken once, flashed on screen, or never said at all. Most recipe tools quietly fill the gaps, so you can’t tell which numbers are real.',
+    overview:'Paste a Shorts link. Pinch reads the captions, the speech, and the text on screen, then writes a recipe. Every amount carries a tag: On-screen, Voice, or Pinch estimate.',
+    keys:[
+      ['One rule for every screen','I designed all 14 screens in Figma around one rule: always show where an amount came from. Estimates get a pink dashed badge, kept apart from what the video actually said.'],
+      ['The pipeline','Captions, Whisper speech-to-text, and frame OCR feed GPT-4.1 with a strict JSON schema, at about $0.01 per video.'],
+      ['Measuring, not guessing','We hand-labeled 36 videos and scored every prompt change against them. That’s how we found the English bug: the model was writing English recipes in Korean.'],
+      ['A home worth coming back to','The mid-demo review said first-time users had no link to paste and no reason to return. I redesigned the home with recommendations and moved sign-in to the moment you save.'],
+    ],
+    feedback:'In a demo pre-run, a voice-only video came back with 0 of 7 amounts, because we left unknown amounts blank.',
+    change:'Blanks became a labelled “Pinch estimate” badge, kept apart from amounts in the video. Added few-shot examples.',
+    result:'Ingredient recall 50.8% → 79.1%. Amount accuracy 43.2% → 66.7%.',
+    stats:[['79.1%','ingredient recall','from 50.8%'],['66.7%','amount accuracy','from 43.2%'],['65.6%','English recall','from 11.5%']],
+    reflection:'The hardest question wasn’t technical. It was where we should differ from other recipe apps, and how to make that feel obvious without explaining it. Our answer was one visible rule: show where every amount came from. Launching taught me the other half. We promoted Pinch on Instagram, TikTok, and YouTube, and I learned that getting found matters as much as getting built. Next time I’d plan for it from day one.',
+    links:[['Live demo','https://applied-ai-five.vercel.app']] },
   { title:'Haedal', kind:'couple app', icon:'assets/haedal-icon.png',
     category:'Mobile app · Team project', tagline:'An otter that keeps long-distance couples in sync.', tags:'iOS & Android · React Native · Shipped',
     role:'Front-end lead (UX-focused)', when:'Sep 2026 – now', team:'4 people · 2 engineers', stack:'React Native · TypeScript',
     platform:'iOS (App Store) · Android',
     tools:[['App','Expo · React Native · TypeScript'],['Sign-in & push','Apple · Kakao · Google · deep-linked push'],['Shipping','GitHub Actions CI · EAS staged releases']],
-    lead:'A couple app for long-distance partners in different time zones. I built it in Expo and React Native and shipped it to the App Store.',
+    lead:'Shipped to the App Store and Android in Korean and English. A couple app for long-distance partners; I led the front end and connected the team’s design, backend, and workflow.',
     problem:'Couples in different time zones miss the small daily moments. One is waking up while the other is going to sleep, and plain texting doesn’t show that.',
     overview:'An otter companion shows your partner’s local time and gives you small things to do together: daily missions, rankings, voice messages, mood, and rewards.',
     keys:[
       ['From Figma to two stores','I built the app from the team’s Figma designs, prototyped the missing screens with AI, and rebuilt navigation into five tabs for v2.'],
       ['The plumbing','Three sign-in methods (Apple, Kakao, Google), deep-linked push notifications, session restore, and real-time presence, wired to the backend APIs.'],
+      ['One workflow for the team','At kickoff I set up the GitHub README and dev docs, and taught our designer how to use GitHub and Claude Code, so the whole team worked from the same repo.'],
       ['Shipping safely','CI with lint, typecheck, and 200+ database test files; staging-gated releases. I wrote ~46% of 489 commits across 180 reviewed PRs.'],
-      ['QA rounds','We ran QA rounds before each build and fixed what testers hit: repeat pop-ups, accidental taps, and a chat input stuck mid-screen.'],
-    ],
+          ],
     feedback:'QA testers: the mission guide popped up every time, and tapping the otter’s face opened the walkie-talkie.',
     change:'Saved “seen” on the device, shrank the tap area to the belly emblem, pinned the chat input above the tab bar.',
     result:'All fixed in one reviewed PR for the v2 build.',
@@ -262,16 +262,16 @@ const PROJECTS = [
     links:[['Code','https://github.com/jsubin2466/hackerton']] },
 ];
 const SKILLS = [
-  ['Front-end & Mobile',['TypeScript','React Native','React','Next.js']],
-  ['Product & UX',['Figma','User flows','PRDs','Jira']],
-  ['AI & Backend',['OpenAI API','Whisper','Node.js','PostgreSQL','AWS']],
-  ['Tools',['Python','SQL','Git','GitHub Actions','Claude Code']],
+  ['Architecture & Cloud',['AWS','Solution design','Python','FastAPI']],
+  ['Product & UX',['PRDs','Cost modeling','Figma','User flows']],
+  ['AI & Backend',['OpenAI API','Whisper','Node.js','PostgreSQL']],
+  ['Engineering & Tools',['TypeScript','React Native','Next.js','GitHub Actions','Claude Code']],
 ];
 
 const pad = n => String(n).padStart(2,'0');
 const ext = (href,label) => `<a href="${href}" target="_blank" rel="noopener">${label}</a>`;
 const foot = `<div class="foot">
-  <div class="brand">subin<br>jeon<br>software<br>engineer<sup>™</sup></div>
+  <div class="brand">subin<br>jeon<br>product<br>builder<sup>™</sup></div>
   <div>contact me</div>
   <div><a href="mailto:${ME.email}">${ME.email}</a><br>${ext(ME.github,'github.com/jsubin2466')}<br>${ext(ME.linkedin,'linkedin.com/in/suebin-jeon')}</div>
   <div>open to internships<br>full-time · j-1<br>seoul, korea</div>
@@ -308,6 +308,7 @@ sheets.push({ id:'about', label:'About', sub:'skills', html:`
   <h2 class="big">about</h2>
   <div class="lead mid about-lines">
     <p>Hi, I'm Subin, a software engineering student at Kookmin University in&nbsp;Seoul.</p>
+    <p>I&nbsp;work between users, designers, and engineers: I&nbsp;design the solution, set up the tools, and help the team use&nbsp;them.</p>
     <p>I&nbsp;like the moment someone says “oh, this is so much better&nbsp;now.”</p>
     <p>Next, I&nbsp;want to join a team where I&nbsp;can ship things people use every&nbsp;day.</p>
   </div>
