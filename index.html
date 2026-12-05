@@ -44,7 +44,7 @@
   .sheet:last-child{margin-right:var(--pad)}
   .sheet.gray{background:var(--gray)} .sheet.gray .lab{color:var(--sub)}
   .sheet.white{background:var(--white)}
-  .band{display:block;margin:0 -34px;padding:0 34px;position:relative}
+  .band{display:block;margin:0 -34px;padding:0 34px .1em;position:relative}
   .band.w{background:var(--paper)} .band.p{background:var(--neon);color:var(--on-neon)}
   .dot::after{content:"";position:absolute;right:16px;top:.2em;width:9px;height:9px;border-radius:50%;background:currentColor}
 
@@ -157,7 +157,7 @@
     .body,.skills{grid-template-columns:1fr}
     .bounce{position:relative;left:auto;right:auto;top:auto!important;height:34vh!important;margin:4vh 0}
     .big{font-size:13vw}
-    .band{margin:0 -22px;padding:0 22px}
+    .band{margin:0 -22px;padding:0 22px .1em}
     .bounce .name{font-size:17vw}
     .icon{width:56px;height:56px}
   }
