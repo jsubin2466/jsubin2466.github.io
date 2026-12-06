@@ -130,7 +130,7 @@
   .stat span{display:block;margin-top:10px;font-weight:600}
   .stat small{display:block;margin-top:2px;font-size:13px;color:var(--muted)}
   .clinks{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
-  .ba{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+  .ba{display:grid;grid-template-columns:repeat(2,minmax(0,340px));gap:24px;margin-top:28px}
   .ba img{display:block;width:100%;height:auto;border:1px solid rgba(22,22,22,.15);background:var(--paper)}
   .ba figcaption{margin-top:8px;font-size:14px}
   .ba figcaption b{display:block;font-size:var(--t-xs);font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
@@ -203,8 +203,51 @@ const INTRO = {
   ],
 };
 
-/* Order: strongest engineering evidence first. Reorder if you apply for PM or solutions roles. */
+/* Order: solution design, product, then engineering. */
 const PROJECTS = [
+  { id:'decisionbridge', title:'DecisionBridge', kind:'cloud · aws', icon:ASSETS+'decisionbridge-icon.svg',
+    category:`Cloud computing · Team project`, tagline:'Turning a failed self-driving simulation into a case the next engineer can replay.', tags:'AWS architecture · AI agents · Working demo',
+    role:'Research lead & solution designer', when:'Oct – Dec 2026', team:'2 engineers', stack:'AWS · CARLA · Python',
+    platform:'AWS architecture for SIMPHERA + local demo',
+    tools:[['Cloud (proposed)','S3 · Step Functions · AWS Batch · EKS · ECR'],['Simulation','CARLA · esmini · OpenSCENARIO'],['Demo','Python · FastAPI · pytest']],
+    lead:'A proposal to help self-driving test engineers reproduce a failed simulation and hand it off, designed on AWS for dSPACE’s SIMPHERA platform. I led the research and designed the solution. Our demo finds the exact failure moment (41.05 s) in a real run of CARLA, an open-source driving simulator.',
+    problem:'SIMPHERA customers find failures quickly, then spend a long time reproducing them. Logs are huge, simulations aren’t fully deterministic, and context gets lost when the failure is handed to another engineer.',
+    overview:'SIMPHERA already runs on AWS, so we proposed failure reproduction and handoff as a SIMPHERA feature. Each failure becomes an Investigation Capsule: the original run, the related logs and graphs, the conditions to reproduce it, and first hypotheses.',
+    keys:[
+      ['Research behind every choice','I led the research and tied each feature to a source, from vehicle black-box rules (NHTSA EDR) to ROS 2 snapshot recording and studies on simulator nondeterminism.'],
+      ['Black-box recording','Keep only the last few seconds of messages in memory, and save them when a failure happens. Recording everything is too big; recording nothing misses the failure.'],
+      ['Nothing gets overwritten','The original snapshot never changes. When the receiving engineer asks for more data, the sender checks permissions and adds a new revision.'],
+      ['A real failure, end to end','The demo runs on a real CARLA failure. It finds the moment control was handed over (41.05 s) and points to Planning first. Without a developer’s approval, nothing runs.'],
+    ],
+    feedback:`Review: make it general. Our mentor said a fictional org setup was fine where real data was missing.`,
+    change:'Reframed the pitch around SIMPHERA, which already runs on AWS, and narrowed it to simulation test failures.',
+    result:`A working local demo on a real CARLA failure that pinpoints the moment and the module to check first.`,
+    stats:[['41.05 s','failure moment','found in a real CARLA run'],['3','stages working','P0–P2, in the local demo'],['0','runs without approval','developers stay in charge']],
+    reflection:`We pivoted several times inside the same theme, and each pivot widened what I understood. Ending up in self-driving software, a field I’d never touched, was the most interesting part. Besides leading the research, I built parts of the prototype. What I’m proudest of is pinning down exactly where engineers get stuck in a handoff, and building the solution outward from that one point.`,
+    links:[] },
+
+  { id:'pinch', title:'Pinch', kind:'applied ai', icon:ASSETS+'pinch-icon.png',
+    category:'Applied AI · Course project', tagline:'Recipes you can trust, straight from short cooking videos.', tags:'Web app · LLM pipeline · Product design',
+    role:'PM & designer', when:'Oct – Dec 2026', team:'2 engineers', stack:'Figma · Node.js · GPT-4.1',
+    platform:'Web app (live demo)',
+    tools:[['Design','Figma · 14 screens · PRD · cost model'],['AI pipeline','Node.js · Whisper · frame OCR · GPT-4.1 (strict JSON)'],['Evaluation','36-video hand-labeled set · few-shot retrieval']],
+    lead:'Paste a link to a short cooking video (like YouTube Shorts), and Pinch writes out the recipe: every ingredient and how much of it. Short videos often skip the amounts, so Pinch labels each one: shown on screen, said out loud, or estimated by AI. I owned the product and designed all 14 screens. In our tests, Pinch now finds 79% of the ingredients in a video (up from 51%), at about $0.01 per video.',
+    problem:'Short cooking videos move fast. Amounts are spoken once, flashed on screen, or never said at all. Most recipe tools quietly fill the gaps, so you can’t tell which numbers are real.',
+    overview:'Paste a Shorts link. Pinch reads the captions, the speech, and the text on screen, then writes a recipe. Every amount carries a tag: On-screen, Voice, or Pinch estimate.',
+    keys:[
+      ['One rule for every screen','I designed all 14 screens in Figma around one rule: always show where an amount came from. Estimates get a pink dashed badge, kept apart from what the video actually said.'],
+      ['The pipeline','Captions, Whisper speech-to-text, and frame OCR feed GPT-4.1 with a strict JSON schema, at about $0.01 and ~4.4 s per video (a competing app takes ~16 s).'],
+      ['Measuring, not guessing','We hand-labeled 36 videos and scored every prompt change against them. That’s how we found the English bug: the model was writing English recipes in Korean.'],
+      ['A home worth coming back to','The mid-demo review said first-time users had no link to paste and no reason to return. I redesigned the home with recommendations and moved sign-in to the moment you save.'],
+    ],
+    feedback:'In a demo pre-run, a voice-only video came back with 0 of 7 amounts, because we left unknown amounts blank.',
+    change:'Blanks became a labeled “Pinch estimate” badge, kept apart from amounts in the video. Added few-shot examples.',
+    result:`Ingredients found 50.8% → 79.1%. Amounts correct 43.2% → 66.7%.`,
+    beforeAfter:[['Before', ASSETS+'pinch-before.png', 'Early wireframe, in Korean. A missing amount only said “not found in the video”.'], ['After', ASSETS+'pinch-after.png', 'Final design. Missing amounts are filled in and marked “Pinch est.”']],
+    stats:[['79.1%','ingredients found','recall, from 50.8%'],['66.7%','amounts correct','accuracy, from 43.2%'],['65.6%','ingredients found in English videos','from 11.5%']],
+    reflection:'The hardest question wasn’t technical. It was where we should differ from other recipe apps, and how to make that feel obvious without explaining it. Our answer was one visible rule: show where every amount came from. Launching taught me the other half. We promoted Pinch on Instagram, TikTok, and YouTube, and I learned that getting found matters as much as getting built. Next time I’d plan for it from day one.',
+    links:[['Live demo','https://applied-ai-five.vercel.app'],['Code','https://github.com/pbl-applied-ai/applied-ai']] },
+
   { id:'haedal', title:'Haedal', kind:'couple app', icon:ASSETS+'haedal-icon.png',
     category:'Mobile app · Team project', tagline:'An otter that keeps long-distance couples in sync.', tags:'iOS & Android · React Native · Shipped',
     role:'Front-end lead (UX-focused)', when:'Sep 2026 – now', team:'4 people · 2 engineers', stack:'React Native · TypeScript',
@@ -228,49 +271,6 @@ const PROJECTS = [
     reflection:'Shipping to the App Store took more than I expected: a review process, and a long list of store requirements the app had to meet. My favorite part was the loop after each build: testing it, hearing from real users, weighing their opinions, and shipping the fix. Working with designers and a PM, I learned to explain dev terms in plain words, and picked up enough of their work to meet them halfway.',
     links:[['App Store','https://apps.apple.com/us/app/otter-half-couple-app/id6819965409'],['Google Play','https://play.google.com/store/apps/details?id=com.haedal.couple']] },
 
-  { id:'pinch', title:'Pinch', kind:'applied ai', icon:ASSETS+'pinch-icon.png',
-    category:'Applied AI · Course project', tagline:'Recipes you can trust, straight from short cooking videos.', tags:'Web app · LLM pipeline · Product design',
-    role:'PM & designer', when:'Oct – Dec 2026', team:'2 engineers', stack:'Figma · Node.js · GPT-4.1',
-    platform:'Web app (live demo)',
-    tools:[['Design','Figma · 14 screens · PRD · cost model'],['AI pipeline','Node.js · Whisper · frame OCR · GPT-4.1 (strict JSON)'],['Evaluation','36-video hand-labeled set · few-shot retrieval']],
-    lead:'Paste a link to a short cooking video (like YouTube Shorts), and Pinch writes out the recipe: every ingredient and how much of it. Short videos often skip the amounts, so Pinch labels each one: shown on screen, said out loud, or estimated by AI. I owned the product and designed all 14 screens. In our tests, Pinch now finds 79% of the ingredients in a video (up from 51%), at about $0.01 per video.',
-    problem:'Short cooking videos move fast. Amounts are spoken once, flashed on screen, or never said at all. Most recipe tools quietly fill the gaps, so you can’t tell which numbers are real.',
-    overview:'Paste a Shorts link. Pinch reads the captions, the speech, and the text on screen, then writes a recipe. Every amount carries a tag: On-screen, Voice, or Pinch estimate.',
-    keys:[
-      ['One rule for every screen','I designed all 14 screens in Figma around one rule: always show where an amount came from. Estimates get a pink dashed badge, kept apart from what the video actually said.'],
-      ['The pipeline','Captions, Whisper speech-to-text, and frame OCR feed GPT-4.1 with a strict JSON schema, at about $0.01 and ~4.4 s per video (a competing app takes ~16 s).'],
-      ['Measuring, not guessing','We hand-labeled 36 videos and scored every prompt change against them. That’s how we found the English bug: the model was writing English recipes in Korean.'],
-      ['A home worth coming back to','The mid-demo review said first-time users had no link to paste and no reason to return. I redesigned the home with recommendations and moved sign-in to the moment you save.'],
-    ],
-    feedback:'In a demo pre-run, a voice-only video came back with 0 of 7 amounts, because we left unknown amounts blank.',
-    change:'Blanks became a labeled “Pinch estimate” badge, kept apart from amounts in the video. Added few-shot examples.',
-    result:`Ingredients found 50.8% → 79.1%. Amounts correct 43.2% → 66.7%.`,
-    beforeAfter:[],  // e.g. [['Before', ASSETS+'pinch-before.png', 'Voice-only video: 0 of 7 amounts'], ['After', ASSETS+'pinch-after.png', 'Estimates get a “Pinch estimate” badge']]
-    stats:[['79.1%','ingredients found','recall, from 50.8%'],['66.7%','amounts correct','accuracy, from 43.2%'],['65.6%','ingredients found in English videos','from 11.5%']],
-    reflection:'The hardest question wasn’t technical. It was where we should differ from other recipe apps, and how to make that feel obvious without explaining it. Our answer was one visible rule: show where every amount came from. Launching taught me the other half. We promoted Pinch on Instagram, TikTok, and YouTube, and I learned that getting found matters as much as getting built. Next time I’d plan for it from day one.',
-    links:[['Live demo','https://applied-ai-five.vercel.app'],['Code','https://github.com/pbl-applied-ai/applied-ai']] },
-
-  { id:'decisionbridge', title:'DecisionBridge', kind:'cloud · aws', icon:ASSETS+'decisionbridge-icon.svg',
-    category:`Cloud computing · Team project`, tagline:'Turning a failed self-driving simulation into a case the next engineer can replay.', tags:'AWS architecture · AI agents · Working demo',
-    role:'Research lead & solution designer', when:'Oct – Dec 2026', team:'2 engineers', stack:'AWS · CARLA · Python',
-    platform:'AWS architecture for SIMPHERA + local demo',
-    tools:[['Cloud (proposed)','S3 · Step Functions · AWS Batch · EKS · ECR'],['Simulation','CARLA · esmini · OpenSCENARIO'],['Demo','Python · FastAPI · pytest']],
-    lead:'A proposal to help self-driving test engineers reproduce a failed simulation and hand it off, designed on AWS for dSPACE’s SIMPHERA platform. I led the research and designed the solution. Our demo finds the exact failure moment (41.05 s) in a real run of CARLA, an open-source driving simulator.',
-    problem:'SIMPHERA customers find failures quickly, then spend a long time reproducing them. Logs are huge, simulations aren’t fully deterministic, and context gets lost when the failure is handed to another engineer.',
-    overview:'SIMPHERA already runs on AWS, so we proposed failure reproduction and handoff as a SIMPHERA feature. Each failure becomes an Investigation Capsule: the original run, the related logs and graphs, the conditions to reproduce it, and first hypotheses.',
-    keys:[
-      ['Research behind every choice','I led the research and tied each feature to a source, from vehicle black-box rules (NHTSA EDR) to ROS 2 snapshot recording and studies on simulator nondeterminism.'],
-      ['Black-box recording','Keep only the last few seconds of messages in memory, and save them when a failure happens. Recording everything is too big; recording nothing misses the failure.'],
-      ['Nothing gets overwritten','The original snapshot never changes. When the receiving engineer asks for more data, the sender checks permissions and adds a new revision.'],
-      ['A real failure, end to end','The demo runs on a real CARLA failure. It finds the moment control was handed over (41.05 s) and points to Planning first. Without a developer’s approval, nothing runs.'],
-    ],
-    feedback:`Review: make it general. Our mentor said a fictional org setup was fine where real data was missing.`,
-    change:'Reframed the pitch around SIMPHERA, which already runs on AWS, and narrowed it to simulation test failures.',
-    result:`A working local demo on a real CARLA failure that pinpoints the moment and the module to check first.`,
-    stats:[['41.05 s','failure moment','found in a real CARLA run'],['3','stages working','P0–P2, in the local demo'],['0','runs without approval','developers stay in charge']],
-    reflection:`We pivoted several times inside the same theme, and each pivot widened what I understood. Ending up in self-driving software, a field I’d never touched, was the most interesting part. Besides leading the research, I built parts of the prototype. What I’m proudest of is pinning down exactly where engineers get stuck in a handoff, and building the solution outward from that one point.`,
-    links:[] },
-
   { id:'skillgate', title:'SkillGate', kind:'hackathon', icon:ASSETS+'skillgate-icon.svg',
     category:'Hackathon · Solo · 3 days', tagline:'Learn only the skills the job market asks for.', tags:'Web app · AI agent · Built solo',
     role:'Solo builder', when:'Sep 2026', team:'Solo · 3 days', stack:'Next.js · TypeScript',
@@ -292,10 +292,10 @@ const PROJECTS = [
     links:[['Code','https://github.com/jsubin2466/hackaton_skillgate']] },
 ];
 const SKILLS = [
-  ['Engineering & Tools',['TypeScript','React Native (Expo)','Next.js','GitHub Actions','Claude Code']],
-  ['AI & Backend',['OpenAI API','Whisper','Node.js','PostgreSQL']],
   ['Architecture & Cloud',['AWS','Solution design','Python','FastAPI']],
   ['Product & UX',['PRDs','Cost modeling','Figma','User flows']],
+  ['AI & Backend',['OpenAI API','Whisper','Node.js','PostgreSQL']],
+  ['Engineering & Tools',['TypeScript','React Native (Expo)','Next.js','GitHub Actions','Claude Code']],
 ];
 const FACTS = [
   ['education','Software Engineering, Kookmin University (South Korea) · expected Feb 2028'],
