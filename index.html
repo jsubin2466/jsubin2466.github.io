@@ -3,173 +3,179 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Subin Jeon — I bridge teams</title>
-<meta name="description" content="Subin Jeon, software engineering student in Seoul. I bridge teams, then build what people need.">
+<title>Subin Jeon · Portfolio</title>
+<meta name="description" content="Subin Jeon, software engineering student at Kookmin University (South Korea), graduating Feb 2028. Product, solutions, and software engineering projects: Haedal, Pinch, DecisionBridge, SkillGate.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jsubin2466.github.io/">
+<meta property="og:title" content="Subin Jeon · Portfolio">
+<meta property="og:description" content="Software engineering student at Kookmin University (South Korea), graduating Feb 2028. Shipped a React Native app to the App Store and Google Play.">
+<meta property="og:image" content="https://jsubin2466.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Subin Jeon. I bridge teams, then build what people need.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232b3bff'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-size='38' font-weight='700' fill='white'%3ES%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  /* ✏️ colors */
+  /* colors: accent is used in a few places only (resume button, active menu, numbers in case studies) */
   :root{
-    --bg:#d3d3d5; --paper:#f3f3f3; --white:#fafafa; --gray:#c9c9cc; --ink:#161616; --muted:#6c6d6c; --line:#161616;
-    --neon:#ff2a3d;            /* accent red  (blue option: --neon:#2b3bff; --on-neon:#ffffff) */
-    --on-neon:#161616; --sub:#55575a;
+    --bg:#e7e7e9; --paper:#f6f6f6; --white:#fdfdfd; --gray:#dadadd; --ink:#161616; --muted:#535557;
+    --accent:#2b3bff; --on-accent:#ffffff;   /* darker red option: --accent:#b00020; --on-accent:#ffffff */
+    --hl:rgba(43,59,255,.18);
     --sans:"Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;
-    --t-xs:11px; --t-sm:13.5px; --t-md:17px; --t-lg:22px;
-    --gap:22px; --strip:66px; --pad:40px;
+    --t-xs:12px; --t-sm:15px; --t-md:18px; --t-lg:22px;
+    --gap:22px; --side:200px; --px:48px;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html,body{height:100%;background:var(--bg);overflow:hidden}
-  body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased;font-size:var(--t-sm);line-height:1.35}
-  a{color:inherit;text-decoration:none}
-  ::selection{background:var(--neon);color:var(--ink)}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:var(--t-sm);line-height:1.45;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  ::selection{background:var(--accent);color:var(--on-accent)}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .skip{position:absolute;left:-9999px}
+  .skip:focus{left:12px;top:12px;z-index:50;background:var(--ink);color:#fff;padding:8px 12px}
 
-  /* left strip — vertical index like a book spine */
-  .strip{position:fixed;left:var(--gap);top:var(--pad);bottom:var(--pad);width:var(--strip);background:var(--gray);z-index:5;
-    display:flex;justify-content:center;padding:16px 0}
-  .strip nav{writing-mode:vertical-rl;display:flex;gap:46px;font-size:var(--t-xs);line-height:1.3}
-  .strip a{display:block;color:var(--ink);transition:color .2s}
-  .strip a small{display:block;color:var(--sub)}
-  .strip a{padding:4px 2px}
-  .strip a:hover{color:var(--paper)}
-  .strip a.on{background:var(--neon);color:var(--on-neon)}
-  .strip a.on small{color:var(--on-neon)}
+  /* layout: left index (readable, clickable) + vertical scroll */
+  .layout{display:grid;grid-template-columns:var(--side) minmax(0,1fr);gap:var(--gap);padding:var(--gap);max-width:1380px;margin:0 auto;align-items:start}
+  .side{position:sticky;top:var(--gap);height:calc(100vh - var(--gap)*2);background:var(--gray);padding:22px 14px 16px;display:flex;flex-direction:column;gap:26px;z-index:5}
+  .brand{display:block;padding:0 8px;font-size:18px;font-weight:600;line-height:1.1;letter-spacing:-.01em;text-decoration:none}
+  .brand small{display:block;margin-top:6px;font-size:var(--t-xs);font-weight:400;line-height:1.35;letter-spacing:0;color:var(--muted)}
+  .side ol{list-style:none;display:flex;flex-direction:column;gap:2px}
+  .side ol a{display:grid;grid-template-columns:26px 1fr;padding:8px;border-left:3px solid transparent;text-decoration:none;font-size:14.5px;line-height:1.25}
+  .side ol a i{font-style:normal;font-size:var(--t-xs);color:var(--muted);font-variant-numeric:tabular-nums;padding-top:2px}
+  .side ol a small{display:block;margin-top:2px;font-size:var(--t-xs);color:var(--muted)}
+  .side ol a:hover{background:var(--paper)}
+  .side ol a.on{background:var(--paper);border-left-color:var(--accent);font-weight:600}
+  .side .resume{margin-top:auto;justify-content:center}
 
-  /* horizontal track of sheets */
-  .track{position:fixed;inset:0;display:flex;gap:var(--gap);overflow-x:auto;overflow-y:hidden;
-    padding:var(--pad) var(--pad) var(--pad) calc(var(--gap)*2 + var(--strip));scroll-snap-type:x mandatory;scrollbar-width:none}
-  .track::-webkit-scrollbar{display:none}
-  .sheet{flex:0 0 auto;width:min(980px,calc(100vw - var(--strip) - var(--gap)*3 - 120px));height:100%;background:var(--paper);
-    scroll-snap-align:start;scroll-margin-left:calc(var(--gap)*2 + var(--strip));position:relative;overflow:hidden;
-    padding:30px 34px;display:flex;flex-direction:column}
-  .sheet:last-child{margin-right:var(--pad)}
-  .sheet.gray{background:var(--gray)} .sheet.gray .lab{color:var(--sub)}
+  .btn{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);
+    font:inherit;font-size:15px;font-weight:500;line-height:1.1;text-decoration:none;cursor:pointer}
+  .btn:hover{background:var(--ink);color:var(--paper)}
+  .btn.dark{background:var(--ink);color:var(--paper)}
+  .btn.dark:hover{background:transparent;color:var(--ink)}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+  .btn.primary:hover{background:var(--ink);border-color:var(--ink)}
+
+  main{display:flex;flex-direction:column;gap:var(--gap);min-width:0}
+  .sheet{position:relative;background:var(--paper);padding:44px var(--px) 48px;scroll-margin-top:var(--gap)}
+  .sheet.gray{background:var(--gray)}
   .sheet.white{background:var(--white)}
-  .band{display:block;margin:0 -34px;padding:0 34px .1em;position:relative}
-  .band.w{background:var(--paper)} .band.p{background:var(--neon);color:var(--on-neon)}
-  .dot::after{content:"";position:absolute;right:16px;top:.2em;width:9px;height:9px;border-radius:50%;background:currentColor}
 
   /* type */
-  .big{font-weight:400;font-size:clamp(54px,11vh,124px);line-height:.98;letter-spacing:-.045em;text-transform:lowercase}
-  .big .no{font-size:.22em;letter-spacing:0;vertical-align:top;margin-left:10px;color:var(--muted)}
-  .lead{font-size:var(--t-md);line-height:1.4;letter-spacing:-.01em;max-width:40ch}
-  .lab{color:var(--muted);display:block;margin-bottom:6px;font-size:var(--t-xs)}
-  .foot{margin-top:auto;display:grid;grid-template-columns:1.1fr .8fr 1.6fr 1.3fr auto;gap:20px;align-items:end;font-size:var(--t-xs)}
-  .foot .brand{font-size:15px;line-height:1.15;font-weight:500;letter-spacing:-.01em}
-  .foot .brand sup{font-size:8px}
-  .foot a:hover{background:var(--neon)}
-  .hint{white-space:nowrap;display:flex;align-items:center;gap:8px}
-  .hint i{display:inline-block;width:28px;height:1px;background:currentColor;position:relative;animation:nudge 1.6s ease-in-out infinite}
-  .hint i::after{content:"";position:absolute;right:0;top:-3px;border:3.5px solid transparent;border-left:5px solid currentColor;border-right:0}
-  @keyframes nudge{50%{transform:translateX(6px)}}
+  .lab{display:block;margin-bottom:6px;font-size:var(--t-xs);color:var(--muted);letter-spacing:.01em}
+  .big{font-size:clamp(48px,7vw,104px);font-weight:400;line-height:.95;letter-spacing:-.045em}
+  .lead{font-size:var(--t-md);line-height:1.45;max-width:62ch}
+  .mark{background:linear-gradient(transparent 58%,var(--hl) 58%);box-decoration-break:clone;-webkit-box-decoration-break:clone}
 
-  /* cover marquee */
-  .bounce{position:absolute;left:34px;right:34px;top:40%;height:30%;pointer-events:none}
-  .bounce .name{position:absolute;left:0;top:0;font-weight:500;font-size:clamp(72px,15vh,180px);line-height:.9;letter-spacing:-.06em;color:var(--neon);white-space:nowrap;
-    will-change:transform;transform-origin:center}
+  /* bands: the original headline style, now a supporting line */
+  .bands{margin:0 calc(var(--px) * -1);font-size:clamp(30px,4.2vw,56px);font-weight:400;line-height:1.02;letter-spacing:-.04em}
+  .band{display:block;position:relative;padding:0 var(--px) .08em}
+  .band.w{background:var(--paper)}
+  .band.p{background:var(--accent);color:var(--on-accent)}
+  .dot::after{content:"";position:absolute;right:22px;top:.32em;width:10px;height:10px;border-radius:50%;background:currentColor}
 
-  /* project sheet */
-  .head{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
-  .icon{width:86px;height:86px;border-radius:22%;flex:none;box-shadow:0 14px 30px -16px rgba(0,0,0,.35)}
-  .meta{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:8px 44px;margin:26px 0 0}
-  .body{margin-top:auto;display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px;padding-top:18px;border-top:3px solid var(--line)}
-  .body p{font-size:var(--t-sm);line-height:1.45}
-  .body .result p{font-weight:600}
-  .body .result p span{background:var(--neon);color:var(--on-neon);box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:1px 3px}
-  .more{margin-top:18px;display:flex;gap:22px;font-size:var(--t-sm)}
-  .more a{border-bottom:1px solid var(--ink)}
-  .more a:hover{background:var(--neon)}
-  .mid{margin-top:5vh}
+  /* about (first) */
+  .hero .name{margin-top:4px;font-size:clamp(60px,9.4vw,136px);font-weight:500;letter-spacing:-.055em}
+  .hero .lead.top{margin-top:18px;font-size:var(--t-lg);max-width:44ch}
+  .avail{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 24px;margin-top:30px;padding-top:16px;border-top:1px solid var(--ink)}
+  .ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+  .hero .bands{margin-top:46px}
+  .about{display:grid;grid-template-columns:1.1fr 1fr;gap:28px 44px;margin-top:40px}
+  .about-text p+p{margin-top:12px}
+  .skills{display:grid;grid-template-columns:1fr 1fr;gap:18px 24px}
+  .skills ul{list-style:none}
+  .facts{display:grid;grid-template-columns:1.2fr 1.4fr .8fr;gap:18px 24px;margin-top:34px;padding-top:16px;border-top:1px solid rgba(22,22,22,.25)}
 
-  .more .open{font:inherit;font-size:var(--t-sm);font-weight:600;background:var(--neon);color:var(--on-neon);border:0;padding:6px 12px;cursor:pointer}
-  .more .open:hover{background:var(--ink);color:var(--paper)}
-
-  /* case study overlay */
-  .case{position:fixed;top:var(--pad);bottom:var(--pad);left:calc(var(--gap)*2 + var(--strip));right:var(--pad);z-index:20;background:var(--white);
-    overflow-y:auto;transform:translateY(calc(100% + var(--pad)));transition:transform .6s cubic-bezier(.2,.75,.15,1);overscroll-behavior:contain}
-  .case.open{transform:none}
-  .case .in{max-width:1080px;margin:0 auto;padding:28px 40px 80px}
-  .cbar{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:14px 0;background:var(--white);z-index:2;border-bottom:1px solid var(--line);font-size:var(--t-sm)}
-  .cbar button{font:inherit;background:none;border:0;cursor:pointer;color:var(--ink)}
-  .cbar button:hover{background:var(--neon);color:var(--on-neon)}
-  .chead{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end;padding:6vh 0 28px}
-  .ccat{color:var(--neon);font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:var(--t-xs);display:block;margin-bottom:10px}
-  .chead .big{font-size:clamp(56px,10vw,128px)}
-  .ctag{font-size:var(--t-lg);letter-spacing:-.01em;margin-top:14px}
-  .cline{font-size:var(--t-xs);font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:14px 0;border-top:3px solid var(--line);border-bottom:1px solid var(--line)}
-  .info{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;padding:26px 0;border-bottom:1px solid var(--line);font-size:var(--t-sm)}
-  .tools{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding:22px 0 30px;border-bottom:3px solid var(--line);font-size:var(--t-sm)}
-  .sec{display:grid;grid-template-columns:200px 1fr;gap:28px;padding:40px 0;border-bottom:1px solid var(--line)}
-  .sec h3{font-size:var(--t-lg);font-weight:500;letter-spacing:-.02em;line-height:1.1}
-  .sec h3 b{display:block;font-size:var(--t-xs);font-weight:600;color:var(--neon);letter-spacing:.08em;margin-bottom:6px}
-  .sec .txt,.lead,.key p,.body p{text-wrap:pretty}
-  .sec .txt{font-size:var(--t-md);line-height:1.45;letter-spacing:-.01em;max-width:46ch}
-  .keys{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--line)}
-  .key{padding:20px 22px 24px 0;border-bottom:1px solid var(--line)}
-  .key:nth-child(odd){border-right:1px solid var(--line)} .key:nth-child(even){padding-left:22px}
-  .key i{font-style:normal;font-size:var(--t-xs);color:var(--muted)}
-  .key h4{font-size:var(--t-md);font-weight:600;letter-spacing:-.01em;margin:6px 0 8px}
-  .key p{font-size:var(--t-sm);line-height:1.5}
-  .loop3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;font-size:var(--t-sm);line-height:1.5}
-  .loop3 .res p span{background:var(--neon);color:var(--on-neon);box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:1px 3px;font-weight:600}
-  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-  .stat strong{display:block;font-size:clamp(40px,5vw,64px);font-weight:500;letter-spacing:-.04em;line-height:1;color:var(--neon)}
-  .stat span{display:block;margin-top:8px;font-size:var(--t-sm)}
-  .stat small{color:var(--muted);font-size:var(--t-xs)}
-  .clinks{display:flex;gap:22px;padding-top:30px;font-size:var(--t-sm)}
-  .clinks a{border-bottom:1px solid var(--ink)} .clinks a:hover{background:var(--neon)}
-  .cicon{width:96px;height:96px;border-radius:22%;box-shadow:0 14px 30px -16px rgba(0,0,0,.35)}
-  body.reading .count{opacity:0}
-  @media (max-width:760px){
-    .case{inset:0}.case .in{padding:16px 20px 60px}
-    .chead{grid-template-columns:1fr}.cicon{width:64px;height:64px}
-    .info,.tools,.loop3,.stats{grid-template-columns:1fr 1fr}
-    .sec{grid-template-columns:1fr;gap:14px}
-    .keys{grid-template-columns:1fr}.key:nth-child(odd){border-right:0}.key:nth-child(even){padding-left:0}
-  }
-
-  /* about */
-  .skills{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:auto;padding-top:18px;border-top:3px solid var(--line)}
-  .skills ul{list-style:none;font-size:var(--t-sm);line-height:1.55}
-  .cert{margin-top:18px;font-size:var(--t-sm)}
-
-  .about-lines{max-width:46ch;text-wrap:pretty}
-  .about-lines p+p{margin-top:.55em}
+  /* project sheets */
+  .head{display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
+  .head .tag{margin-top:14px;font-size:var(--t-md)}
+  .icon,.cicon{border-radius:22%}
+  .icon{flex:none;width:84px;height:84px;object-fit:contain}
+  .meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 24px;margin-top:28px;padding-top:16px;border-top:1px solid var(--ink)}
+  .lead.mid{margin-top:26px}
+  .body{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:28px}
+  .more{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:30px}
 
   /* contact */
-  .mail{font-size:clamp(28px,5vh,54px);letter-spacing:-.03em;color:var(--on-neon);background:var(--neon);padding:2px 10px;align-self:flex-start;margin-top:5vh}
-  .mail:hover{background:var(--paper)}
-  .links{display:flex;gap:28px;margin-top:22px;font-size:var(--t-md)}
-  .links a{border-bottom:1px solid var(--ink)}
+  .contact .mail{display:inline-block;margin-top:36px;font-size:clamp(24px,3.6vw,44px);letter-spacing:-.03em;text-decoration:none;border-bottom:3px solid var(--accent)}
+  .contact .mail:hover{background:var(--hl)}
+  .fine{display:flex;justify-content:space-between;margin-top:40px;font-size:var(--t-xs);color:var(--muted)}
 
-  .count{position:fixed;right:calc(var(--pad) + 18px);bottom:calc(var(--pad) + 14px);z-index:6;font-size:var(--t-xs);font-variant-numeric:tabular-nums;color:var(--ink)}
+  /* case study overlay */
+  .case{position:fixed;inset:0;z-index:20;display:none;overflow-y:auto;background:var(--white)}
+  .case.open{display:block}
+  body.reading{overflow:hidden}
+  .case .in{max-width:1040px;margin:0 auto;padding:0 40px 80px}
+  .cbar{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:14px 0;background:var(--white);border-bottom:1px solid var(--ink);font-size:14px}
+  .cbar button{padding:6px 8px;border:0;background:none;color:var(--ink);font:inherit;cursor:pointer}
+  .cbar button:hover{background:var(--ink);color:var(--white)}
+  .chead{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:start;margin-top:36px}
+  .ccat{display:block;margin-bottom:12px;font-size:var(--t-xs);font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+  .ctag{margin-top:14px;font-size:var(--t-lg);max-width:36ch}
+  .cicon{width:110px;height:110px;object-fit:contain}
+  .cline{margin-top:24px;padding:10px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);font-size:14px}
+  .info,.tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 24px;margin-top:22px}
+  .tools{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .sec{display:grid;grid-template-columns:200px 1fr;gap:24px;margin-top:30px;padding-top:28px;border-top:1px solid rgba(22,22,22,.2)}
+  .sec h3{font-size:22px;font-weight:500;letter-spacing:-.02em}
+  .sec h3 b{display:block;margin-bottom:6px;font-size:var(--t-xs);font-weight:600;letter-spacing:.08em;color:var(--accent)}
+  .txt{font-size:var(--t-md);max-width:62ch}
+  .keys{display:grid;grid-template-columns:1fr 1fr;gap:24px 32px}
+  .key i{font-style:normal;font-size:var(--t-xs);color:var(--muted)}
+  .key h4{margin:4px 0 6px;font-size:17px;font-weight:600}
+  .loop3,.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+  .stat strong{display:block;font-size:clamp(40px,5vw,64px);font-weight:500;line-height:1;letter-spacing:-.04em;color:var(--accent)}
+  .stat span{display:block;margin-top:10px;font-weight:600}
+  .stat small{display:block;margin-top:2px;font-size:13px;color:var(--muted)}
+  .clinks{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+  .ba{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+  .ba img{display:block;width:100%;height:auto;border:1px solid rgba(22,22,22,.15);background:var(--paper)}
+  .ba figcaption{margin-top:8px;font-size:14px}
+  .ba figcaption b{display:block;font-size:var(--t-xs);font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 
-  @media (prefers-reduced-motion: reduce){.hint i{animation:none}}
-
-  /* phones: stack vertically */
-  @media (max-width:760px){
-    html,body{overflow:auto}
-    .strip,.count{display:none}
-    .track{position:static;flex-direction:column;overflow:visible;padding:14px;scroll-snap-type:none}
-    .sheet{width:100%;height:auto;min-height:92vh;padding:22px}
-    .sheet:last-child{margin-right:0}
-    .foot{grid-template-columns:1fr 1fr;gap:16px}
-    .meta{grid-template-columns:1fr 1fr;gap:10px 20px}
-    .body,.skills{grid-template-columns:1fr}
-    .bounce{position:relative;left:auto;right:auto;top:auto!important;height:34vh!important;margin:4vh 0}
-    .big{font-size:13vw}
-    .band{margin:0 -22px;padding:0 22px .1em}
-    .bounce .name{font-size:17vw}
-    .icon{width:56px;height:56px}
+  @media (max-width:1080px){
+    .avail,.meta,.info{grid-template-columns:1fr 1fr}
+    .about{grid-template-columns:1fr}
   }
+  @media (max-width:860px){
+    :root{--px:22px}
+    .layout{display:block;padding:0}
+    .side{min-width:0;top:0;height:auto;flex-direction:row;align-items:center;gap:12px;padding:10px 12px;overflow-x:auto;white-space:nowrap}
+    .brand{padding:0}
+    .brand small,.side ol a i,.side ol a small{display:none}
+    .side ol{flex-direction:row}
+    .side ol a{display:block;padding:6px 8px;border-left:0;border-bottom:3px solid transparent}
+    .side ol a.on{border-bottom-color:var(--accent)}
+    .side .resume{margin:0 0 0 auto;padding:8px 12px}
+    main{gap:12px;padding:12px}
+    .sheet{padding:28px var(--px) 32px;scroll-margin-top:64px}
+    .skills,.body,.facts{grid-template-columns:1fr}
+    .icon{width:60px;height:60px}
+    .head{gap:14px}.head>div{min-width:0}
+    .sheet .head .big{font-size:clamp(32px,9.6vw,64px)}
+    .case .in{padding:0 18px 60px}
+    .chead{grid-template-columns:1fr}
+    .cicon{width:64px;height:64px}
+    .tools,.loop3,.stats{grid-template-columns:1fr 1fr}
+    .sec{grid-template-columns:1fr;gap:12px}
+    .keys{grid-template-columns:1fr}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-
-<aside class="strip"><nav id="toc"></nav></aside>
-<main class="track" id="track"></main>
-<div class="count" id="count">01 / 07</div>
-<article class="case" id="case" aria-modal="true" role="dialog"><div class="in" id="caseIn"></div></article>
+<a class="skip" href="#main">Skip to content</a>
+<div class="layout">
+  <aside class="side">
+    <a class="brand" href="#about">Subin Jeon<small>Software engineering student<br>Kookmin University · 2028</small></a>
+    <nav aria-label="Sections"><ol id="toc"></ol></nav>
+    <a class="btn primary resume" id="sideResume" target="_blank" rel="noopener">Resume ↗</a>
+  </aside>
+  <main id="main"></main>
+</div>
+<div class="case" id="case" role="dialog" aria-modal="true" aria-label="Case study"><div class="in" id="caseIn"></div></div>
 
 
 <script>
@@ -178,16 +184,78 @@ const ME = {
   name:'Subin Jeon',
   email:'jsubin2004@gmail.com',
   github:'https://github.com/jsubin2466',
-  linkedin:'https://www.linkedin.com/in/suebin-jeon-414aa6434',
-  resume:'#',
+  linkedin:'https://www.linkedin.com/in/subin-jeon-414aa6434/',
+  resume:'resume.pdf',
 };
+const ASSETS = 'assets/';
+
+const INTRO = {
+  lead:'Software engineering student at Kookmin University in South Korea, graduating in February 2028.',
+  avail:[
+    ['looking for','Product, solutions, or software engineering internship in the US'],
+    ['type','Full-time'],
+    ['visa','J-1 intern visa holder'],
+    ['graduating','February 2028'],
+  ],
+  about:[
+    'I listen first. I work between users, designers, and engineers: I design the solution, set up the tools, and help the team use them.',
+    'I like the moment someone says “oh, this is so much better now.” Next, I want to join a team where I can ship things people use every day.',
+  ],
+};
+
+/* Order: strongest engineering evidence first. Reorder if you apply for PM or solutions roles. */
 const PROJECTS = [
-  { title:'DecisionBridge', kind:'cloud · aws', icon:'assets/decisionbridge-icon.svg',
-    category:'Cloud computing · AWS SA proposal to dSPACE SIMPHERA', tagline:'Turning a failed self-driving simulation into a case the next engineer can replay.', tags:'AWS architecture · AI agents · Working demo',
+  { id:'haedal', title:'Haedal', kind:'couple app', icon:ASSETS+'haedal-icon.png',
+    category:'Mobile app · Team project', tagline:'An otter that keeps long-distance couples in sync.', tags:'iOS & Android · React Native · Shipped',
+    role:'Front-end lead (UX-focused)', when:'Sep 2026 – now', team:'4 people · 2 engineers', stack:'React Native · TypeScript',
+    platform:'iOS (App Store) · Android (Google Play)',
+    tools:[['App','Expo · React Native · TypeScript'],['Sign-in & push','Apple · Kakao · Google · deep-linked push'],['Shipping','GitHub Actions CI · EAS staged releases']],
+    lead:'A couple app for long-distance partners, often in different time zones. An otter companion shows your partner’s local time and gives you small things to do together, like daily missions, voice messages, and sharing your mood. I led the front end and connected the team’s design, backend, and workflow. Shipped to the App Store (as “Otter Half”, Nov 2026) and Google Play, in Korean and English.',
+    problem:'Couples in different time zones miss the small daily moments. One is waking up while the other is going to sleep, and plain texting doesn’t show that.',
+    overview:'An otter companion shows your partner’s local time and gives you small things to do together: daily missions, rankings, voice messages, mood, and rewards.',
+    keys:[
+      ['From Figma to two stores','I built the app from the team’s Figma designs, prototyped the missing screens with AI, and rebuilt navigation into five tabs for v2.'],
+      ['The plumbing','Three sign-in methods (Apple, Kakao, Google), deep-linked push notifications, session restore, and real-time presence, wired to the backend APIs.'],
+      ['One workflow for the team','At kickoff I set up the GitHub README and dev docs, and taught our designer how to use GitHub and Claude Code.'],
+      ['Shipping safely',`CI with lint, typecheck, and 200+ database test files; staging-gated releases. I wrote ~46% of 489 commits across 180 reviewed PRs.`],
+      ['QA rounds','We ran QA rounds before each build and fixed what testers hit: repeat pop-ups, accidental taps, and a chat input stuck mid-screen.'],
+    ],
+    feedback:`QA testers: the mission guide popped up every time, and tapping the otter’s face opened the walkie-talkie.`,
+    change:'Saved “seen” on the device, shrank the tap area to the belly emblem, pinned the chat input above the tab bar.',
+    result:`Fixed for the v2 build.`,
+    beforeAfter:[],  // e.g. [['Before', ASSETS+'haedal-before.png', 'The whole face opened the walkie-talkie'], ['After', ASSETS+'haedal-after.png', 'Only the belly emblem does']]
+    stats:[['2','app stores','App Store & Google Play'],['489','commits','~46% mine'],['7','v2 features','integrated']],
+    reflection:'Shipping to the App Store took more than I expected: a review process, and a long list of store requirements the app had to meet. My favorite part was the loop after each build: testing it, hearing from real users, weighing their opinions, and shipping the fix. Working with designers and a PM, I learned to explain dev terms in plain words, and picked up enough of their work to meet them halfway.',
+    links:[['App Store','https://apps.apple.com/us/app/otter-half-couple-app/id6819965409'],['Google Play','https://play.google.com/store/apps/details?id=com.haedal.couple']] },
+
+  { id:'pinch', title:'Pinch', kind:'applied ai', icon:ASSETS+'pinch-icon.png',
+    category:'Applied AI · Course project', tagline:'Recipes you can trust, straight from short cooking videos.', tags:'Web app · LLM pipeline · Product design',
+    role:'PM & designer', when:'Oct – Dec 2026', team:'2 engineers', stack:'Figma · Node.js · GPT-4.1',
+    platform:'Web app (live demo)',
+    tools:[['Design','Figma · 14 screens · PRD · cost model'],['AI pipeline','Node.js · Whisper · frame OCR · GPT-4.1 (strict JSON)'],['Evaluation','36-video hand-labeled set · few-shot retrieval']],
+    lead:'Paste a link to a short cooking video (like YouTube Shorts), and Pinch writes out the recipe: every ingredient and how much of it. Short videos often skip the amounts, so Pinch labels each one: shown on screen, said out loud, or estimated by AI. I owned the product and designed all 14 screens. In our tests, Pinch now finds 79% of the ingredients in a video (up from 51%), at about $0.01 per video.',
+    problem:'Short cooking videos move fast. Amounts are spoken once, flashed on screen, or never said at all. Most recipe tools quietly fill the gaps, so you can’t tell which numbers are real.',
+    overview:'Paste a Shorts link. Pinch reads the captions, the speech, and the text on screen, then writes a recipe. Every amount carries a tag: On-screen, Voice, or Pinch estimate.',
+    keys:[
+      ['One rule for every screen','I designed all 14 screens in Figma around one rule: always show where an amount came from. Estimates get a pink dashed badge, kept apart from what the video actually said.'],
+      ['The pipeline','Captions, Whisper speech-to-text, and frame OCR feed GPT-4.1 with a strict JSON schema, at about $0.01 and ~4.4 s per video (a competing app takes ~16 s).'],
+      ['Measuring, not guessing','We hand-labeled 36 videos and scored every prompt change against them. That’s how we found the English bug: the model was writing English recipes in Korean.'],
+      ['A home worth coming back to','The mid-demo review said first-time users had no link to paste and no reason to return. I redesigned the home with recommendations and moved sign-in to the moment you save.'],
+    ],
+    feedback:'In a demo pre-run, a voice-only video came back with 0 of 7 amounts, because we left unknown amounts blank.',
+    change:'Blanks became a labeled “Pinch estimate” badge, kept apart from amounts in the video. Added few-shot examples.',
+    result:`Ingredients found 50.8% → 79.1%. Amounts correct 43.2% → 66.7%.`,
+    beforeAfter:[],  // e.g. [['Before', ASSETS+'pinch-before.png', 'Voice-only video: 0 of 7 amounts'], ['After', ASSETS+'pinch-after.png', 'Estimates get a “Pinch estimate” badge']]
+    stats:[['79.1%','ingredients found','recall, from 50.8%'],['66.7%','amounts correct','accuracy, from 43.2%'],['65.6%','ingredients found in English videos','from 11.5%']],
+    reflection:'The hardest question wasn’t technical. It was where we should differ from other recipe apps, and how to make that feel obvious without explaining it. Our answer was one visible rule: show where every amount came from. Launching taught me the other half. We promoted Pinch on Instagram, TikTok, and YouTube, and I learned that getting found matters as much as getting built. Next time I’d plan for it from day one.',
+    links:[['Live demo','https://applied-ai-five.vercel.app'],['Code','https://github.com/pbl-applied-ai/applied-ai']] },
+
+  { id:'decisionbridge', title:'DecisionBridge', kind:'cloud · aws', icon:ASSETS+'decisionbridge-icon.svg',
+    category:`Cloud computing · Team project`, tagline:'Turning a failed self-driving simulation into a case the next engineer can replay.', tags:'AWS architecture · AI agents · Working demo',
     role:'Research lead & solution designer', when:'Oct – Dec 2026', team:'2 engineers', stack:'AWS · CARLA · Python',
     platform:'AWS architecture for SIMPHERA + local demo',
     tools:[['Cloud (proposed)','S3 · Step Functions · AWS Batch · EKS · ECR'],['Simulation','CARLA · esmini · OpenSCENARIO'],['Demo','Python · FastAPI · pytest']],
-    lead:'An AWS solutions-architect proposal to dSPACE’s SIMPHERA team, with a working demo that finds the failure moment (41.05 s) in a real CARLA run. Each failed self-driving test becomes an Investigation Capsule the next engineer can replay.',
+    lead:'A proposal to help self-driving test engineers reproduce a failed simulation and hand it off, designed on AWS for dSPACE’s SIMPHERA platform. I led the research and designed the solution. Our demo finds the exact failure moment (41.05 s) in a real run of CARLA, an open-source driving simulator.',
     problem:'SIMPHERA customers find failures quickly, then spend a long time reproducing them. Logs are huge, simulations aren’t fully deterministic, and context gets lost when the failure is handed to another engineer.',
     overview:'SIMPHERA already runs on AWS, so we proposed failure reproduction and handoff as a SIMPHERA feature. Each failure becomes an Investigation Capsule: the original run, the related logs and graphs, the conditions to reproduce it, and first hypotheses.',
     keys:[
@@ -196,53 +264,14 @@ const PROJECTS = [
       ['Nothing gets overwritten','The original snapshot never changes. When the receiving engineer asks for more data, the sender checks permissions and adds a new revision.'],
       ['A real failure, end to end','The demo runs on a real CARLA failure. It finds the moment control was handed over (41.05 s) and points to Planning first. Without a developer’s approval, nothing runs.'],
     ],
-    feedback:'Review: make it general. Our mentor said a fictional org setup was fine where real data was missing.',
+    feedback:`Review: make it general. Our mentor said a fictional org setup was fine where real data was missing.`,
     change:'Reframed the pitch around SIMPHERA, which already runs on AWS, and narrowed it to simulation test failures.',
-    result:'A working local demo on a real CARLA failure that pinpoints the moment and the module to check first.',
-    stats:[['41.05 s','failure moment','found in a real CARLA run'],['P0–P2','stages working','in the local demo'],['0','runs without approval','developers stay in charge']],
-    reflection:'We pivoted several times inside the same theme, and each pivot widened what I understood. Ending up in self-driving software, a field I’d never touched, was the most interesting part. Besides leading the research, I built parts of the prototype. What I’m proudest of is pinning down exactly where engineers get stuck in a handoff, and building the solution outward from that one point.',
+    result:`A working local demo on a real CARLA failure that pinpoints the moment and the module to check first.`,
+    stats:[['41.05 s','failure moment','found in a real CARLA run'],['3','stages working','P0–P2, in the local demo'],['0','runs without approval','developers stay in charge']],
+    reflection:`We pivoted several times inside the same theme, and each pivot widened what I understood. Ending up in self-driving software, a field I’d never touched, was the most interesting part. Besides leading the research, I built parts of the prototype. What I’m proudest of is pinning down exactly where engineers get stuck in a handoff, and building the solution outward from that one point.`,
     links:[] },
-  { title:'Pinch', kind:'applied ai', icon:'assets/pinch-icon.png',
-    category:'Applied AI · Course project', tagline:'Recipes you can trust, straight from cooking shorts.', tags:'Web app · LLM pipeline · Product design',
-    role:'PM & designer', when:'Oct – Dec 2026', team:'2 engineers', stack:'Figma · Node.js · GPT-4.1',
-    platform:'Web app (live demo)',
-    tools:[['Design','Figma · 14 screens · PRD · cost model'],['AI pipeline','Node.js · Whisper · frame OCR · GPT-4.1 (strict JSON)'],['Evaluation','36-video hand-labeled set · few-shot retrieval']],
-    lead:'Ingredient recall 50.8% → 79.1%, at about $0.01 per video. Pinch turns cooking shorts into recipes you can trust: every amount shows whether it came from the video or is an AI estimate.',
-    problem:'Cooking shorts move fast. Amounts are spoken once, flashed on screen, or never said at all. Most recipe tools quietly fill the gaps, so you can’t tell which numbers are real.',
-    overview:'Paste a Shorts link. Pinch reads the captions, the speech, and the text on screen, then writes a recipe. Every amount carries a tag: On-screen, Voice, or Pinch estimate.',
-    keys:[
-      ['One rule for every screen','I designed all 14 screens in Figma around one rule: always show where an amount came from. Estimates get a pink dashed badge, kept apart from what the video actually said.'],
-      ['The pipeline','Captions, Whisper speech-to-text, and frame OCR feed GPT-4.1 with a strict JSON schema, at about $0.01 per video.'],
-      ['Measuring, not guessing','We hand-labeled 36 videos and scored every prompt change against them. That’s how we found the English bug: the model was writing English recipes in Korean.'],
-      ['A home worth coming back to','The mid-demo review said first-time users had no link to paste and no reason to return. I redesigned the home with recommendations and moved sign-in to the moment you save.'],
-    ],
-    feedback:'In a demo pre-run, a voice-only video came back with 0 of 7 amounts, because we left unknown amounts blank.',
-    change:'Blanks became a labelled “Pinch estimate” badge, kept apart from amounts in the video. Added few-shot examples.',
-    result:'Ingredient recall 50.8% → 79.1%. Amount accuracy 43.2% → 66.7%.',
-    stats:[['79.1%','ingredient recall','from 50.8%'],['66.7%','amount accuracy','from 43.2%'],['65.6%','English recall','from 11.5%']],
-    reflection:'The hardest question wasn’t technical. It was where we should differ from other recipe apps, and how to make that feel obvious without explaining it. Our answer was one visible rule: show where every amount came from. Launching taught me the other half. We promoted Pinch on Instagram, TikTok, and YouTube, and I learned that getting found matters as much as getting built. Next time I’d plan for it from day one.',
-    links:[['Live demo','https://applied-ai-five.vercel.app']] },
-  { title:'Haedal', kind:'couple app', icon:'assets/haedal-icon.png',
-    category:'Mobile app · Team project', tagline:'An otter that keeps long-distance couples in sync.', tags:'iOS & Android · React Native · Shipped',
-    role:'Front-end lead (UX-focused)', when:'Sep 2026 – now', team:'4 people · 2 engineers', stack:'React Native · TypeScript',
-    platform:'iOS (App Store) · Android',
-    tools:[['App','Expo · React Native · TypeScript'],['Sign-in & push','Apple · Kakao · Google · deep-linked push'],['Shipping','GitHub Actions CI · EAS staged releases']],
-    lead:'Shipped to the App Store and Android in Korean and English. A couple app for long-distance partners; I led the front end and connected the team’s design, backend, and workflow.',
-    problem:'Couples in different time zones miss the small daily moments. One is waking up while the other is going to sleep, and plain texting doesn’t show that.',
-    overview:'An otter companion shows your partner’s local time and gives you small things to do together: daily missions, rankings, voice messages, mood, and rewards.',
-    keys:[
-      ['From Figma to two stores','I built the app from the team’s Figma designs, prototyped the missing screens with AI, and rebuilt navigation into five tabs for v2.'],
-      ['The plumbing','Three sign-in methods (Apple, Kakao, Google), deep-linked push notifications, session restore, and real-time presence, wired to the backend APIs.'],
-      ['One workflow for the team','At kickoff I set up the GitHub README and dev docs, and taught our designer how to use GitHub and Claude Code, so the whole team worked from the same repo.'],
-      ['Shipping safely','CI with lint, typecheck, and 200+ database test files; staging-gated releases. I wrote ~46% of 489 commits across 180 reviewed PRs.'],
-          ],
-    feedback:'QA testers: the mission guide popped up every time, and tapping the otter’s face opened the walkie-talkie.',
-    change:'Saved “seen” on the device, shrank the tap area to the belly emblem, pinned the chat input above the tab bar.',
-    result:'All fixed in one reviewed PR for the v2 build.',
-    stats:[['489','commits','~46% mine'],['180','reviewed PRs',''],['7','v2 features','integrated']],
-    reflection:'Shipping to the App Store took more than I expected: a review process, and a long list of store requirements the app had to meet. My favorite part was the loop after each build: testing it, hearing from real users, weighing their opinions, and shipping the fix. Working with designers and a PM, I learned to explain dev terms in plain words, and picked up enough of their work to meet them halfway.',
-    links:[] },
-  { title:'SkillGate', kind:'hackathon', icon:'assets/skillgate-icon.svg',
+
+  { id:'skillgate', title:'SkillGate', kind:'hackathon', icon:ASSETS+'skillgate-icon.svg',
     category:'Hackathon · Solo · 3 days', tagline:'Learn only the skills the job market asks for.', tags:'Web app · AI agent · Built solo',
     role:'Solo builder', when:'Sep 2026', team:'Solo · 3 days', stack:'Next.js · TypeScript',
     platform:'Web app',
@@ -257,160 +286,138 @@ const PROJECTS = [
     ],
     feedback:'My demo assumed Python. Real entry-level backend postings showed none asked for Python alone.',
     change:'Switched to Java and Spring, grew the sample from 4 to 15 postings, scored on a relative 0–100 scale.',
-    result:'A working app with a roadmap ranked by demand × gap.',
+    result:`A working app with a roadmap ranked by demand × gap.`,
     stats:[['3','days','solo'],['15','job postings','sampled'],['80%','to pass','each gate']],
     reflection:'Building alone in three days with AI tools showed me how far a clear idea can go now. It also showed me what AI can’t do for you: bring the right people together around the right problem. I built SkillGate around a question from my own career path: what should I learn next?',
-    links:[['Code','https://github.com/jsubin2466/hackerton']] },
+    links:[['Code','https://github.com/jsubin2466/hackaton_skillgate']] },
 ];
 const SKILLS = [
+  ['Engineering & Tools',['TypeScript','React Native (Expo)','Next.js','GitHub Actions','Claude Code']],
+  ['AI & Backend',['OpenAI API','Whisper','Node.js','PostgreSQL']],
   ['Architecture & Cloud',['AWS','Solution design','Python','FastAPI']],
   ['Product & UX',['PRDs','Cost modeling','Figma','User flows']],
-  ['AI & Backend',['OpenAI API','Whisper','Node.js','PostgreSQL']],
-  ['Engineering & Tools',['TypeScript','React Native','Next.js','GitHub Actions','Claude Code']],
+];
+const FACTS = [
+  ['education','Software Engineering, Kookmin University (South Korea) · expected Feb 2028'],
+  ['certification','SQL Developer (SQLD), a Korean nationally accredited SQL certification · Korea Data Agency · 2026'],
+  ['languages','Korean (native) · English'],
 ];
 
+/* ---------- rendering ---------- */
 const pad = n => String(n).padStart(2,'0');
-const ext = (href,label) => `<a href="${href}" target="_blank" rel="noopener">${label}</a>`;
-const foot = `<div class="foot">
-  <div class="brand">subin<br>jeon<br>product<br>builder<sup>™</sup></div>
-  <div>contact me</div>
-  <div><a href="mailto:${ME.email}">${ME.email}</a><br>${ext(ME.github,'github.com/jsubin2466')}<br>${ext(ME.linkedin,'linkedin.com/in/suebin-jeon')}</div>
-  <div>open to internships<br>full-time · j-1<br>seoul, korea</div>
-  <div class="hint">scroll <i></i></div>
-</div>`;
+const ext = (href,label,cls) => `<a${cls?` class="${cls}"`:''} href="${href}" target="_blank" rel="noopener">${label}</a>`;
+const linkHTML = (l,cls='btn') => ext(l[1], l[0]+' ↗', cls);
+const field = (k,v) => `<div><span class="lab">${k}</span>${v}</div>`;
+const ctas = (withMail) => `<a class="btn primary" href="${ME.resume}" target="_blank" rel="noopener">Resume (PDF) ↗</a>`
+  + (withMail ? `<a class="btn" href="mailto:${ME.email}">${ME.email}</a>` : '')
+  + ext(ME.github,'GitHub ↗','btn') + ext(ME.linkedin,'LinkedIn ↗','btn');
 
 const sheets = [];
-// 01 cover
-sheets.push({ id:'cover', cls:'gray', label:'Index', sub:'bridges teams', html:`
-  <h1 class="big"><span class="band dot"><span style="text-transform:none">I</span> bridge teams,</span><span class="band w dot">then build</span><span class="band p dot">what people need.</span></h1>
-  <div class="bounce" id="bounce"><span class="name" id="bname">Subin Jeon</span></div>
-  ${foot}` });
-// projects
-PROJECTS.forEach((p,i)=> sheets.push({ id:p.title.toLowerCase(), cls:i%2?'white':'', label:p.title, sub:p.kind, html:`
+sheets.push({ id:'about', cls:'gray hero', label:'About', sub:'intro & skills', html:`
+  <span class="lab">portfolio</span>
+  <h1 class="big name">${ME.name}</h1>
+  <p class="lead top">${INTRO.lead}</p>
+  <div class="avail">${INTRO.avail.map(([k,v])=>field(k,v)).join('')}</div>
+  <div class="ctas">${ctas(true)}</div>
+  <p class="bands"><span class="band dot">I bridge teams,</span><span class="band w dot">then build</span><span class="band p dot">what people need.</span></p>
+  <div class="about">
+    <div class="about-text lead">${INTRO.about.map(t=>`<p>${t}</p>`).join('')}</div>
+    <div class="skills">${SKILLS.map(([t,l])=>`<div><span class="lab">${t.toLowerCase()}</span><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}</div>
+  </div>
+  <div class="facts">${FACTS.map(([k,v])=>field(k,v)).join('')}</div>` });
+
+PROJECTS.forEach((p,i) => sheets.push({ id:p.id, cls:i%2?'white':'', label:p.title, sub:p.kind, html:`
   <div class="head">
-    <h2 class="big">${p.title}<span class="no">(${pad(i+1)})</span></h2>
-    <img class="icon" src="${p.icon}" alt="${p.title} icon">
+    <div><span class="lab">(${pad(i+1)}) · ${p.category}</span><h2 class="big">${p.title}</h2><p class="tag">${p.tagline}</p></div>
+    <img class="icon" src="${p.icon}" alt="" width="84" height="84">
   </div>
-  <div class="meta">
-    <div><span class="lab">role</span>${p.role}</div>
-    <div><span class="lab">when</span>${p.when}</div>
-    <div><span class="lab">team</span>${p.team}</div>
-    <div><span class="lab">built with</span>${p.stack}</div>
-  </div>
+  <div class="meta">${field('role',p.role)}${field('when',p.when)}${field('team',p.team)}${field('built with',p.stack)}</div>
   <p class="lead mid">${p.lead}</p>
-  <div class="body">
-    <div><span class="lab">feedback</span><p>${p.feedback}</p></div>
-    <div><span class="lab">change</span><p>${p.change}</p></div>
-    <div class="result"><span class="lab">result</span><p><span>${p.result}</span></p></div>
-  </div>
-  <div class="more"><button class="open" data-case="${i}">Read case study →</button>${p.links.map(l=>ext(l[1],l[0]+' ↗')).join('')}</div>` }));
-// about
-sheets.push({ id:'about', label:'About', sub:'skills', html:`
-  <h2 class="big">about</h2>
-  <div class="lead mid about-lines">
-    <p>Hi, I'm Subin, a software engineering student at Kookmin University in&nbsp;Seoul.</p>
-    <p>I&nbsp;listen first. I&nbsp;work between users, designers, and engineers: I&nbsp;design the solution, set up the tools, and help the team use&nbsp;them.</p>
-    <p>I&nbsp;like the moment someone says “oh, this is so much better&nbsp;now.”</p>
-    <p>Next, I&nbsp;want to join a team where I&nbsp;can ship things people use every&nbsp;day.</p>
-  </div>
-  <div class="skills">${SKILLS.map(([t,l])=>`<div><span class="lab">${t.toLowerCase()}</span><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}</div>
-  <p class="cert"><span class="lab" style="display:inline;margin-right:14px">certification</span>SQL Developer (SQLD) · Korea Data Agency · 2026</p>` });
-// contact
-sheets.push({ id:'contact', cls:'gray', label:'Contact', sub:'say hi', html:`
-  <h2 class="big"><span class="band dot">let's build</span><span class="band w dot">something people</span><span class="band p dot">actually want.</span></h2>
+  <div class="body">${field('feedback',`<p>${p.feedback}</p>`)}${field('change',`<p>${p.change}</p>`)}${field('result',`<p><span class="mark">${p.result}</span></p>`)}</div>
+  <div class="more"><button class="btn dark" type="button" data-case="${i}">Read case study →</button>${p.links.map(l=>linkHTML(l)).join('')}</div>` }));
+
+sheets.push({ id:'contact', cls:'gray contact', label:'Contact', sub:'say hi', html:`
+  <h2 class="bands"><span class="band dot">let’s build</span><span class="band w dot">something people</span><span class="band p dot">actually want.</span></h2>
   <a class="mail" href="mailto:${ME.email}">${ME.email}</a>
-  <div class="links">${ext(ME.github,'GitHub ↗')}${ext(ME.linkedin,'LinkedIn ↗')}</div>
-  ${foot.replace('<div class="hint">scroll <i></i></div>','<div>© 2026</div>')}` });
+  <div class="ctas">${ctas(false)}</div>
+  <div class="fine"><span>${ME.name}</span><span>© 2026</span></div>` });
 
+const main = document.getElementById('main'), toc = document.getElementById('toc');
+main.innerHTML = sheets.map(s=>`<section class="sheet ${s.cls||''}" id="${s.id}">${s.html}</section>`).join('');
+toc.innerHTML = sheets.map((s,i)=>`<li><a href="#${s.id}" data-id="${s.id}"><i>${pad(i+1)}</i><span>${s.label}<small>${s.sub}</small></span></a></li>`).join('');
+document.getElementById('sideResume').href = ME.resume;
 
+// highlight the section you are reading
+const navLinks = [...toc.querySelectorAll('a')];
+const side = document.querySelector('.side'), secs = [...main.querySelectorAll('.sheet')];
+let onId = null;
+function setOn(id){
+  if (id === onId) return; onId = id;
+  navLinks.forEach(a => { const on = a.dataset.id === id; a.classList.toggle('on', on); on ? a.setAttribute('aria-current','true') : a.removeAttribute('aria-current'); });
+  // mobile top bar scrolls sideways: keep the active item in view
+  const a = navLinks.find(x => x.dataset.id === id);
+  if (a && side.scrollWidth > side.clientWidth) side.scrollTo({ left: id === secs[0].id ? 0 : Math.max(0, a.offsetLeft - 80) });
+}
+// active = last section whose top passed 40% of the screen; at the very bottom, the last section
+// (Contact is short and never reaches 40%, so it needs the bottom check)
+function update(){
+  const atBottom = innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
+  let id = secs[0].id;
+  if (atBottom) id = secs[secs.length - 1].id;
+  else for (const s of secs) if (s.getBoundingClientRect().top <= innerHeight * .4) id = s.id;
+  setOn(id);
+}
+let ticking = false;
+addEventListener('scroll', () => { if (!ticking){ ticking = true; requestAnimationFrame(() => { ticking = false; update(); }); } }, { passive:true });
+addEventListener('resize', update);
+addEventListener('load', update);
+update();
 
-const track = document.getElementById('track'), toc = document.getElementById('toc'), count = document.getElementById('count');
-track.innerHTML = sheets.map(s=>`<section class="sheet ${s.cls||''}" id="${s.id}">${s.html}</section>`).join('');
-toc.innerHTML = sheets.map((s,i)=>`<a href="#${s.id}" data-i="${i}">${s.label}<small>${s.sub}</small></a>`).join('');
-const els = [...track.children], links = [...toc.children];
-
-// vertical wheel → horizontal movement
-let target = 0, raf = null;
-function glide(){ const d = target - track.scrollLeft; if (Math.abs(d) < 1){ track.scrollLeft = target; raf = null; return; } track.scrollLeft += d * 0.18; raf = requestAnimationFrame(glide); }
-track.addEventListener('wheel', e => {
-  if (innerWidth <= 760) return;
-  if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
-    e.preventDefault();
-    track.style.scrollSnapType = 'none';
-    target = Math.max(0, Math.min(track.scrollWidth - track.clientWidth, (raf ? target : track.scrollLeft) + e.deltaY * 1.2));
-    if (!raf) raf = requestAnimationFrame(glide);
-    clearTimeout(track._t); track._t = setTimeout(()=>{ track.style.scrollSnapType = ''; }, 260);
-  }
-}, { passive:false });
-addEventListener('keydown', e => {
-  if (!['ArrowRight','ArrowLeft'].includes(e.key) || document.body.classList.contains('reading')) return;
-  const i = current() + (e.key === 'ArrowRight' ? 1 : -1);
-  if (els[i]) go(i);
-});
-function go(i){ track.style.scrollSnapType='none'; target = els[i].offsetLeft - parseFloat(getComputedStyle(track).paddingLeft); if(!raf) raf=requestAnimationFrame(glide); setTimeout(()=>track.style.scrollSnapType='',900); }
-links.forEach(a => a.addEventListener('click', e => { if (innerWidth <= 760) return; e.preventDefault(); go(+a.dataset.i); }));
-function current(){ const x = track.scrollLeft + track.clientWidth * .35; let k = 0; els.forEach((el,i)=>{ if (el.offsetLeft - parseFloat(getComputedStyle(track).paddingLeft) <= x) k = i; }); return k; }
-track.addEventListener('scroll', () => {
-  const k = current();
-  links.forEach((a,i)=>a.classList.toggle('on', i===k));
-  count.textContent = `${pad(k+1)} / ${pad(els.length)}`;
-}, { passive:true });
-links[0].classList.add('on');
-
-// case study overlay
+// case study overlay (deep link: #case-<id>)
 const caseEl = document.getElementById('case'), caseIn = document.getElementById('caseIn');
+let opener = null;
+// before/after screenshots for the feedback loop; shown only when beforeAfter is filled
+const baHTML = p => (p.beforeAfter && p.beforeAfter.length)
+  ? `<div class="ba">${p.beforeAfter.map(([k,src,cap])=>`<figure><img src="${src}" alt="${k}: ${cap}" loading="lazy"><figcaption><b>${k}</b>${cap}</figcaption></figure>`).join('')}</div>`
+  : '';
 function caseHTML(p,i){
-  return `<div class="cbar"><button id="cclose">← Back</button><span>(${pad(i+1)}) / ${pad(PROJECTS.length)}</span><button id="cnext">Next project →</button></div>
-  <header class="chead"><div><span class="ccat">${p.category}</span><h2 class="big">${p.title}</h2><p class="ctag">${p.tagline}</p></div><img class="cicon" src="${p.icon}" alt="${p.title} icon"></header>
+  return `<div class="cbar"><button id="cclose" type="button">← Back</button><span>(${pad(i+1)}) / ${pad(PROJECTS.length)}</span><button id="cnext" type="button">Next project →</button></div>
+  <header class="chead"><div><span class="ccat">${p.category}</span><h2 class="big">${p.title}</h2><p class="ctag">${p.tagline}</p></div><img class="cicon" src="${p.icon}" alt=""></header>
   <div class="cline">${p.tags}</div>
-  <div class="info"><div><span class="lab">platform</span>${p.platform}</div><div><span class="lab">role</span>${p.role}</div><div><span class="lab">timeline</span>${p.when}</div><div><span class="lab">team</span>${p.team}</div></div>
-  <div class="tools">${p.tools.map(t=>`<div><span class="lab">${t[0].toLowerCase()}</span>${t[1]}</div>`).join('')}</div>
+  <div class="info">${field('platform',p.platform)}${field('role',p.role)}${field('timeline',p.when)}${field('team',p.team)}</div>
+  <div class="tools">${p.tools.map(t=>field(t[0].toLowerCase(),t[1])).join('')}</div>
   <section class="sec"><h3><b>01</b>Problem</h3><p class="txt">${p.problem}</p></section>
   <section class="sec"><h3><b>02</b>Overview</h3><p class="txt">${p.overview}</p></section>
   <section class="sec"><h3><b>03</b>Key points</h3><div class="keys">${p.keys.map((k,j)=>`<div class="key"><i>${pad(j+1)}</i><h4>${k[0]}</h4><p>${k[1]}</p></div>`).join('')}</div></section>
-  <section class="sec"><h3><b>04</b>Feedback loop</h3><div class="loop3"><div><span class="lab">feedback</span><p>${p.feedback}</p></div><div><span class="lab">change</span><p>${p.change}</p></div><div class="res"><span class="lab">result</span><p><span>${p.result}</span></p></div></div></section>
+  <section class="sec"><h3><b>04</b>Feedback loop</h3><div><div class="loop3">${field('feedback',`<p>${p.feedback}</p>`)}${field('change',`<p>${p.change}</p>`)}${field('result',`<p><span class="mark">${p.result}</span></p>`)}</div>${baHTML(p)}</div></section>
   <section class="sec"><h3><b>05</b>Results</h3><div class="stats">${p.stats.map(x=>`<div class="stat"><strong>${x[0]}</strong><span>${x[1]}</span><small>${x[2]}</small></div>`).join('')}</div></section>
   <section class="sec"><h3><b>06</b>Reflection</h3><p class="txt">${p.reflection}</p></section>
-  ${p.links.length?`<div class="clinks">${p.links.map(l=>ext(l[1],l[0]+' ↗')).join('')}</div>`:''}`;
+  <div class="clinks">${p.links.map(l=>linkHTML(l)).join('')}</div>`;
 }
 function openCase(i){
-  caseIn.innerHTML = caseHTML(PROJECTS[i], i); caseEl.scrollTop = 0;
+  const p = PROJECTS[i];
+  caseIn.innerHTML = caseHTML(p,i); caseEl.scrollTop = 0;
   caseEl.classList.add('open'); document.body.classList.add('reading');
+  history.replaceState(null,'','#case-'+p.id);
   document.getElementById('cclose').onclick = closeCase;
   document.getElementById('cnext').onclick = () => openCase((i+1) % PROJECTS.length);
+  document.getElementById('cclose').focus();
 }
-function closeCase(){ caseEl.classList.remove('open'); document.body.classList.remove('reading'); }
-document.querySelectorAll('[data-case]').forEach(b => b.addEventListener('click', () => openCase(+b.dataset.case)));
+function closeCase(){
+  if (!caseEl.classList.contains('open')) return;
+  const id = location.hash.replace('#case-','');
+  caseEl.classList.remove('open'); document.body.classList.remove('reading');
+  history.replaceState(null,'','#'+id);
+  const sec = document.getElementById(id); if (sec) sec.scrollIntoView({block:'start'});
+  if (opener) opener.focus();
+}
+main.addEventListener('click', e => { const b = e.target.closest('[data-case]'); if (b){ opener = b; openCase(+b.dataset.case); } });
 addEventListener('keydown', e => { if (e.key === 'Escape') closeCase(); });
+const deep = location.hash.match(/^#case-(.+)$/);
+const jump = () => { if (!deep && location.hash.length > 1) document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior:'instant' }); };
+jump(); addEventListener('load', jump);
+if (deep){ const i = PROJECTS.findIndex(p => p.id === deep[1]); if (i >= 0) openCase(i); }
 
-// "Subin Jeon" bounces around its box, squashing a little on each hit
-(function(){
-  const area = document.getElementById('bounce'), nm = document.getElementById('bname');
-  const sheet = area.parentElement, h1 = sheet.querySelector('h1'), ft = sheet.querySelector('.foot');
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let x = 0, y = 0, vx = 70, vy = 52, sx = 1, sy = 1, last = 0;
-  function layout(){
-    if (innerWidth <= 760){ area.style.top=''; area.style.height=''; return; }
-    const sr = sheet.getBoundingClientRect();
-    const top = h1.getBoundingClientRect().bottom - sr.top + 18;
-    const bottom = ft.getBoundingClientRect().top - sr.top - 18;
-    area.style.top = top + 'px'; area.style.height = Math.max(0, bottom - top) + 'px';
-  }
-  function hit(axis){ if (axis === 'x'){ sx = .92; sy = 1.06; } else { sx = 1.05; sy = .9; } }
-  function frame(t){
-    const dt = Math.min(.05, (t - (last || t)) / 1000); last = t;
-    const W = Math.max(0, area.clientWidth - nm.offsetWidth), H = Math.max(0, area.clientHeight - nm.offsetHeight);
-    x += vx * dt; y += vy * dt;
-    if (x <= 0){ x = 0; vx = Math.abs(vx); hit('x'); } else if (x >= W){ x = W; vx = -Math.abs(vx); hit('x'); }
-    if (y <= 0){ y = 0; vy = Math.abs(vy); hit('y'); } else if (y >= H){ y = H; vy = -Math.abs(vy); hit('y'); }
-    sx += (1 - sx) * .18; sy += (1 - sy) * .18;
-    nm.style.transform = `translate(${x}px,${y}px) scale(${sx},${sy})`;
-    requestAnimationFrame(frame);
-  }
-  layout(); addEventListener('resize', layout); document.fonts && document.fonts.ready.then(layout);
-  if (!still) requestAnimationFrame(frame);
-})();
-count.textContent = `01 / ${pad(els.length)}`;
 </script>
 </body>
 </html>
