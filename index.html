@@ -118,6 +118,11 @@
   .cline{margin-top:24px;padding:10px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);font-size:14px}
   .info,.tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 24px;margin-top:22px}
   .tools{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .shots{display:grid;grid-template-columns:repeat(3,minmax(0,280px));gap:24px;margin-top:34px}
+  .shots.one{grid-template-columns:1fr}
+  .shots img{display:block;width:100%;height:auto;border:1px solid rgba(22,22,22,.15)}
+  .shots figcaption{margin-top:8px;font-size:14px}
+  .shots-note{margin-top:12px;font-size:14px;color:var(--muted)}
   .sec{display:grid;grid-template-columns:200px 1fr;gap:24px;margin-top:30px;padding-top:28px;border-top:1px solid rgba(22,22,22,.2)}
   .sec h3{font-size:22px;font-weight:500;letter-spacing:-.02em}
   .sec h3 b{display:block;margin-bottom:6px;font-size:var(--t-xs);font-weight:600;letter-spacing:.08em;color:var(--accent)}
@@ -159,6 +164,7 @@
     .chead{grid-template-columns:1fr}
     .cicon{width:64px;height:64px}
     .tools,.loop3,.stats{grid-template-columns:1fr 1fr}
+    .shots:not(.one){grid-template-columns:1fr 1fr;gap:16px}
     .sec{grid-template-columns:1fr;gap:12px}
     .keys{grid-template-columns:1fr}
   }
@@ -211,6 +217,7 @@ const PROJECTS = [
     platform:'AWS architecture proposal + local demo',
     tools:[['Cloud (proposed)','S3 · Step Functions · AWS Batch · EKS · ECR'],['Simulation','esmini · OpenSCENARIO · CARLA recordings'],['Demo','Python · FastAPI · pytest']],
     lead:'A course project where we played AWS solutions architects, with dSPACE as our case client. We proposed a way for self-driving test engineers to hand off a failed simulation so the next engineer can replay it. I led the research, designed the solution, and built the part of the demo that replays a failure on a laptop and checks its cause.',
+    shots:[['db-capsule.jpg','The demo workspace with a sample CARLA run: the car’s front camera and its signals on one time axis. The interface is in Korean.']],
     problem:'When a self-driving simulation fails, reproducing it can take longer than finding it. Logs are huge, simulations aren’t fully deterministic, and context gets lost when the failure is handed to another engineer.',
     overview:'SIMPHERA already runs on AWS, so our case proposal adds failure reproduction and handoff as a SIMPHERA feature. Each failure becomes an Investigation Capsule: the original run, the related logs and graphs, the conditions to reproduce it, and first hypotheses.',
     keys:[
@@ -233,6 +240,7 @@ const PROJECTS = [
     platform:'Web app (live demo)',
     tools:[['Design','Figma · 14 screens · PRD · cost model'],['AI pipeline','Node.js · Whisper · frame OCR · GPT-4.1 (strict JSON)'],['Evaluation','25-video hand-labeled English set · few-shot retrieval']],
     lead:'Paste a link to a short cooking video (like YouTube Shorts), and Pinch writes out the recipe: every ingredient and how much of it. Short videos often skip the amounts, so Pinch labels each one: shown on screen, said out loud, or estimated by AI. I owned the product and designed all 14 screens. On our 25-video English test set, Pinch finds 89% of the ingredients.',
+    shots:[['pinch-home.jpg','Home'],['pinch-converting.jpg','Reading the video']], shotsNote:'Two of the 14 screens I designed in Figma.',
     problem:'Short cooking videos move fast. Amounts are spoken once, flashed on screen, or never said at all. Most recipe tools quietly fill the gaps, so you can’t tell which numbers are real.',
     overview:'Paste a Shorts link. Pinch reads the captions, the speech, and the text on screen, then writes a recipe. Every amount carries a tag: On-screen, Voice, or Pinch estimate.',
     keys:[
@@ -255,6 +263,7 @@ const PROJECTS = [
     platform:'iOS (App Store) · Android (Google Play)',
     tools:[['App','Expo · React Native · TypeScript'],['Sign-in & push','Apple · Kakao · Google · deep-linked push'],['Shipping','EAS Build · GitHub Actions (team CI)']],
     lead:'A couple app for long-distance partners, often in different time zones. An otter companion shows your partner’s local time and gives you small things to do together, like daily missions, voice messages, and sharing your mood. I led the front end and connected the team’s design, backend, and workflow. Shipped to the App Store (as “Otter Half”, Nov 2026) and Google Play, in Korean and English.',
+    shots:[['haedal-home.jpg','Home'],['haedal-walkie.jpg','Walkie-talkie'],['haedal-map.jpg','Mission roadmap']], shotsNote:'App Store screenshots. Our designer made the UI; I built the front end.',
     problem:'Couples in different time zones miss the small daily moments. One is waking up while the other is going to sleep, and plain texting doesn’t show that.',
     overview:'An otter companion shows your partner’s local time and gives you small things to do together: daily missions, rankings, voice messages, mood, and rewards.',
     keys:[
@@ -381,12 +390,14 @@ let opener = null;
 const baHTML = p => (p.beforeAfter && p.beforeAfter.length)
   ? `<div class="ba">${p.beforeAfter.map(([k,src,cap])=>`<figure><img src="${src}" alt="${k}: ${cap}" loading="lazy"><figcaption><b>${k}</b>${cap}</figcaption></figure>`).join('')}</div>`
   : '';
+const shotsHTML = p => p.shots ? `<div class="shots${p.shots.length===1?' one':''}">${p.shots.map(([f,c])=>`<figure><a href="${ASSETS+f}" target="_blank" rel="noopener"><img src="${ASSETS+f}" alt="${p.title}: ${c}"></a><figcaption>${c}</figcaption></figure>`).join('')}</div>${p.shotsNote?`<p class="shots-note">${p.shotsNote}</p>`:''}` : '';
 function caseHTML(p,i){
   return `<div class="cbar"><button id="cclose" type="button">← Back</button><span>(${pad(i+1)}) / ${pad(PROJECTS.length)}</span><button id="cnext" type="button">Next project →</button></div>
   <header class="chead"><div><span class="ccat">${p.category}</span><h2 class="big">${p.title}</h2><p class="ctag">${p.tagline}</p></div><img class="cicon" src="${p.icon}" alt=""></header>
   <div class="cline">${p.tags}</div>
   <div class="info">${field('platform',p.platform)}${field('role',p.role)}${field('timeline',p.when)}${field('team',p.team)}</div>
   <div class="tools">${p.tools.map(t=>field(t[0].toLowerCase(),t[1])).join('')}</div>
+  ${shotsHTML(p)}
   <section class="sec"><h3><b>01</b>Problem</h3><p class="txt">${p.problem}</p></section>
   <section class="sec"><h3><b>02</b>Overview</h3><p class="txt">${p.overview}</p></section>
   <section class="sec"><h3><b>03</b>Key points</h3><div class="keys">${p.keys.map((k,j)=>`<div class="key"><i>${pad(j+1)}</i><h4>${k[0]}</h4><p>${k[1]}</p></div>`).join('')}</div></section>
