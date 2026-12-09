@@ -204,7 +204,7 @@ const INTRO = {
     ['graduating','February 2028'],
   ],
   about:[
-    'I listen first. I work between users, designers, and engineers: I design the solution, set up the tools, and help the team use them.',
+    'I moved from civil engineering to software to turn user needs and designs into working products. I listen first, and I work between users, designers, and engineers: I design the solution, set up the tools, and help the team use them.',
     'I like the moment someone says “oh, this is so much better now.” Next, I want to join a team where I can ship things people use every day.',
   ],
 };
@@ -224,14 +224,14 @@ const PROJECTS = [
       ['Research behind every choice','I led the research and tied each feature to a source, from vehicle black-box rules (NHTSA EDR) to ROS 2 snapshot recording and studies on simulator nondeterminism.'],
       ['Black-box recording','Keep only the last few seconds of messages in memory, and save them when a failure happens. Recording everything is too big; recording nothing misses the failure.'],
       ['Nothing gets overwritten','The original snapshot never changes. When the receiving engineer asks for more data, the sender checks permissions and adds a new revision.'],
-      ['Replay it, then test the cause','I built this loop in the demo. A car cuts in and the braking test ends in a collision. The same failure replays in esmini, a lightweight simulator, at the same collision time. Swap only the planning module, and the collision is gone.'],
+      ['Replay it, then test the cause','I built this replay prototype. A car cuts in and the braking test ends in a collision. The same failure replays in esmini, a lightweight simulator, at the same collision time. Swap only the planning module, and the collision is gone.'],
       ['A workspace for the next engineer','I built the web screens: an inbox of received failures, then steps for reproducing, diagnosing, testing, and handing off, with the signals on one shared time axis.'],
     ],
     feedback:'Class feedback: reviewing a failure well and taking it over are different goals, so they need different measures of success.',
     change:'We judged the handoff by the person receiving it: can they reproduce the failure and choose the next test? I rebuilt the demo screens around those steps.',
     result:'In the demo, a failed braking test replays on a laptop at the same collision time, in 3 of 3 runs.',
     stats:[['3 of 3','laptop replays matched','same collision time, 12.4 s'],['1','module swapped','and the collision is gone'],['0','runs without approval','developers stay in charge']],
-    reflection:`We pivoted several times inside the same theme, and each pivot widened what I understood. Ending up in self-driving software, a field I’d never touched, was the most interesting part. Besides leading the research, I built the replay loop and the engineer workspace. What I’m proudest of is pinning down exactly where engineers get stuck in a handoff, and building the solution outward from that one point.`,
+    reflection:`We pivoted several times inside the same theme, and each pivot widened what I understood. Ending up in self-driving software, a field I’d never touched, was the most interesting part. Besides leading the research, I built the replay prototype and the engineer workspace. What I’m proudest of is pinning down exactly where engineers get stuck in a handoff, and building the solution outward from that one point.`,
     links:[] },
 
   { id:'pinch', title:'Pinch', kind:'applied ai', icon:ASSETS+'pinch-icon.png',
@@ -259,7 +259,7 @@ const PROJECTS = [
 
   { id:'haedal', title:'Haedal', kind:'couple app', icon:ASSETS+'haedal-icon.png',
     category:'Mobile app · Team project', tagline:'An otter that keeps long-distance couples in sync.', tags:'iOS & Android · React Native · Shipped',
-    role:'Front-end lead (UX-focused)', when:'Sep 2026 – now', team:'4 people · 2 engineers', stack:'React Native · TypeScript',
+    role:'UX/Frontend lead', when:'Sep 2026 – now', team:'4 people · 2 engineers', stack:'React Native · TypeScript',
     platform:'iOS (App Store) · Android (Google Play)',
     tools:[['App','Expo · React Native · TypeScript'],['Sign-in & push','Apple · Kakao · Google · deep-linked push'],['Shipping','EAS Build · GitHub Actions (team CI)']],
     lead:'A couple app for long-distance partners, often in different time zones. An otter companion shows your partner’s local time and gives you small things to do together, like daily missions, voice messages, and sharing your mood. I led the front end and connected the team’s design, backend, and workflow. Shipped to the App Store (as “Otter Half”, Nov 2026) and Google Play, in Korean and English.',
@@ -267,17 +267,17 @@ const PROJECTS = [
     problem:'Couples in different time zones miss the small daily moments. One is waking up while the other is going to sleep, and plain texting doesn’t show that.',
     overview:'An otter companion shows your partner’s local time and gives you small things to do together: daily missions, rankings, voice messages, mood, and rewards.',
     keys:[
-      ['From Figma to two stores','I built the app from the team’s Figma designs, prototyped the missing screens with AI, and rebuilt navigation into five tabs for v2.'],
+      ['From Figma to two stores','I built the app from the team’s Figma designs, prototyped the missing screens with AI, and rebuilt navigation into five tabs.'],
       ['The plumbing','Three sign-in methods (Apple, Kakao, Google), deep-linked push notifications, session restore, and real-time presence, wired to the backend APIs.'],
       ['One workflow for the team','At kickoff I set up the GitHub README and dev docs, and taught our designer how to use GitHub and Claude Code.'],
-      ['Shipping safely','I configured the EAS build profiles for development, preview, and production, and fixed the Kakao SDK error in our Android builds. Every change went through the team’s GitHub Actions checks, set up by our backend engineer. I wrote ~46% of 489 commits across 180 reviewed PRs.'],
+      ['Shipping safely','I configured the EAS build profiles for development, preview, and production, and fixed the Kakao SDK error in our Android builds. Every change went through the team’s GitHub Actions checks, set up by our backend engineer.'],
       ['QA rounds','Testers kept seeing the mission guide, and opened the walkie-talkie by tapping the otter’s face. We made the guide show once, shrank the tap area to the belly emblem, and pinned the chat input above the tab bar.'],
     ],
-    feedback:'In our October test of v1, before launch, couples told us they had no reason to keep going, nothing to do when they opened the app, and left it to talk.',
+    feedback:'In our October test, before launch, couples told us they had no reason to keep going, nothing to do when they opened the app, and left it to talk.',
     change:'We rebuilt the app around staged missions with rewards, couple rankings, walkie-talkie voice, and a chat for each mission. I led the front end.',
-    result:'v2 is live on the App Store and Google Play.',
+    result:'The rebuilt app is live on the App Store and Google Play.',
     beforeAfter:[],
-    stats:[['2','app stores','App Store & Google Play'],['489','commits','~46% mine'],['7','v2 features','integrated']],
+    stats:[['2','app stores','App Store & Google Play'],['3','sign-in methods','Apple · Kakao · Google'],['7','new features','after our user test']],
     reflection:'Shipping to the App Store took more than I expected: a review process, and a long list of store requirements the app had to meet. My favorite part was the loop after each build: testing it, hearing from real users, weighing their opinions, and shipping the fix. Working with designers and a PM, I learned to explain dev terms in plain words, and picked up enough of their work to meet them halfway.',
     links:[['App Store','https://apps.apple.com/us/app/otter-half-couple-app/id6819965409'],['Google Play','https://play.google.com/store/apps/details?id=com.haedal.couple']] },
 
@@ -302,13 +302,15 @@ const PROJECTS = [
     links:[['Code','https://github.com/jsubin2466/hackaton_skillgate']] },
 ];
 const SKILLS = [
-  ['Architecture & Cloud',['AWS','Solution design','Python','FastAPI']],
-  ['Product & UX',['PRDs','Cost modeling','Figma','User flows']],
-  ['AI & Backend',['OpenAI API','Whisper','Node.js','PostgreSQL']],
-  ['Engineering & Tools',['TypeScript','React Native (Expo)','Next.js','EAS Build','Claude Code']],
+  ['Programming',['TypeScript','Python','React Native (Expo)','Next.js','FastAPI']],
+  ['Cloud & AI',['AWS (S3, Step Functions, Batch)','PostgreSQL','OpenAI API','Whisper']],
+  ['Product & Design',['PRDs','User flows','Figma','Cost modeling']],
+  ['Tools',['Jira','GitHub Actions','EAS Build','Claude Code']],
 ];
 const FACTS = [
-  ['education','Software Engineering, Kookmin University (South Korea) · expected Feb 2028'],
+  ['education','Software Engineering (transferred from Civil Engineering), Kookmin University (South Korea) · expected Feb 2028'],
+  ['coursework','Linear Algebra (A+) · Applied Statistics (A+) · Computer Architecture (A)'],
+  ['research','Undergraduate research assistant, Smart Building BIM Lab · BIM for smart buildings with Revit and Dynamo · Feb – Aug 2025'],
   ['certification','SQL Developer (SQLD), a Korean nationally accredited SQL certification · Korea Data Agency · 2026'],
   ['languages','Korean (native) · English'],
 ];
