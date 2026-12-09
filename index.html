@@ -210,15 +210,16 @@ const INTRO = {
 /* Order: solution design, product, then engineering. */
 const PROJECTS = [
   { id:'decisionbridge', title:'DecisionBridge', kind:'cloud · aws', icon:ASSETS+'decisionbridge-icon.svg',
-    category:'Cloud computing · Course project', tagline:'Turning a failed self-driving simulation into a case the next engineer can replay.', tags:'AWS architecture · AI agents · Working demo',
-    role:'Research lead & solution designer', when:'Oct – Dec 2026', team:'2 engineers', stack:'AWS (proposed) · esmini · Python',
+    category:'Cloud computing · Course project', tagline:'Turning a failed self-driving simulation into a case the next engineer can replay.', tags:'Solution architecture · AWS · Working demo',
+    role:'Solution architect & research lead', when:'Oct – Dec 2026', team:'2 engineers', stack:'AWS (proposed) · esmini · Python',
     platform:'AWS architecture proposal + local demo',
     tools:[['Cloud (proposed)','S3 · Step Functions · AWS Batch · EKS · ECR'],['Simulation','esmini · OpenSCENARIO · CARLA recordings'],['Demo','Python · FastAPI · pytest']],
-    lead:'A course project where we played AWS solutions architects, with dSPACE as our case client. We proposed a way for self-driving test engineers to hand off a failed simulation so the next engineer can replay it. I led the research, designed the solution, and built the part of the demo that replays a failure on a laptop and checks its cause.',
+    lead:'I designed the solution architecture for handing off a failed self-driving simulation, so the next engineer can replay it. We proposed it on AWS in a course project where we played AWS solutions architects, with dSPACE as our case client. I also led the research and built the part of the demo that replays a failure on a laptop and checks its cause.',
     shots:[['db-capsule.jpg','The demo workspace with a sample CARLA run: the car’s front camera and its signals on one time axis. The interface is in Korean.']],
     problem:'When a self-driving simulation fails, reproducing it can take longer than finding it. Logs are huge, simulations aren’t fully deterministic, and context gets lost when the failure is handed to another engineer.',
     overview:'SIMPHERA already runs on AWS, so our case proposal adds failure reproduction and handoff as a SIMPHERA feature. Each failure becomes an Investigation Capsule: the original run, the related logs and graphs, the conditions to reproduce it, and first hypotheses.',
     keys:[
+      ['The architecture','S3 stores each failure, Step Functions waits for a developer’s approval before anything reruns, and AWS Batch reruns the test on GPUs. It plugs into SIMPHERA, which already runs on AWS.'],
       ['Research behind every choice','I led the research and tied each feature to a source, from vehicle black-box rules (NHTSA EDR) to ROS 2 snapshot recording and studies on simulator nondeterminism.'],
       ['Black-box recording','Keep only the last few seconds of messages in memory, and save them when a failure happens. Recording everything is too big; recording nothing misses the failure.'],
       ['Nothing gets overwritten','The original snapshot never changes. When the receiving engineer asks for more data, the sender checks permissions and adds a new revision.'],
