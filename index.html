@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Subin Jeon · Portfolio</title>
-<meta name="description" content="Subin Jeon, software engineering student at Kookmin University (South Korea), graduating Feb 2028. Product, solutions, and software engineering projects: Haedal, Pinch, DecisionBridge, SkillGate.">
+<meta name="description" content="Subin Jeon, software engineering student at Kookmin University (South Korea), graduating Feb 2028. Product, solutions, and software engineering projects: Haedal, Pinch, Agentic Failure Handoff Platform, SkillGate.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jsubin2466.github.io/">
 <meta property="og:title" content="Subin Jeon · Portfolio">
@@ -209,29 +209,29 @@ const INTRO = {
 
 /* Order: solution design, product, then engineering. */
 const PROJECTS = [
-  { id:'decisionbridge', title:'DecisionBridge', kind:'cloud · aws', icon:ASSETS+'decisionbridge-icon.svg',
-    category:'Cloud computing · Course project', tagline:'Turning a failed self-driving simulation into a case the next engineer can replay.', tags:'Solution architecture · AWS · Working demo',
-    role:'Solution architect & research lead', when:'Oct – Dec 2026', team:'2 engineers', stack:'AWS (proposed) · esmini · Python',
-    platform:'AWS architecture proposal + local demo',
-    tools:[['Cloud (proposed)','S3 · Step Functions · AWS Batch · EKS · ECR'],['Simulation','esmini · OpenSCENARIO · CARLA recordings'],['Demo','Python · FastAPI · pytest']],
-    lead:'I designed the solution architecture for handing off a failed self-driving simulation, so the next engineer can replay it. We proposed it on AWS in a course project where we played AWS solutions architects, with dSPACE as our case client. I also led the research and built the part of the demo that replays a failure on a laptop and checks its cause.',
-    shots:[['db-capsule.jpg','The demo workspace with a sample CARLA run: the car’s front camera and its signals on one time axis. The interface is in Korean.']],
+  { id:'decisionbridge', title:'Agentic Failure Handoff Platform', kind:'ai agents · simulation', icon:ASSETS+'decisionbridge-icon.svg',
+    category:'Cloud computing · Course project', tagline:'Turning a failed self-driving simulation into a case the next engineer can replay.', tags:'AI agent · Simulation tools · Working demo',
+    role:'Research lead & simulation/AI engineer', when:'Oct – Dec 2026', team:'2 engineers', stack:'Python · esmini · Amazon Bedrock',
+    platform:'Web workspace + simulation tools, demo on AWS',
+    tools:[['Simulation','esmini · OpenSCENARIO · CARLA recordings'],['AI agent','Amazon Bedrock (Claude Opus 4.6) · IAM'],['Demo','Python · FastAPI · Next.js · pytest']],
+    lead:'When a self-driving simulation fails, our platform helps the next engineer replay the crash on their own PC, find its cause, and take over. It was a course project where we played AWS solutions architects, with dSPACE as our case client. I led the research and built the crash replay, the AI investigation agent, and the web workspace. My teammate built most of the AWS infrastructure, and I connected Amazon Bedrock and its IAM permissions.',
+    shots:[['db-capsule.jpg','An earlier version of the workspace with a sample CARLA run: the car’s front camera and its signals on one time axis. The interface is in Korean.']],
     problem:'When a self-driving simulation fails, reproducing it can take longer than finding it. Logs are huge, simulations aren’t fully deterministic, and context gets lost when the failure is handed to another engineer.',
-    overview:'SIMPHERA already runs on AWS, so our case proposal adds failure reproduction and handoff as a SIMPHERA feature. Each failure becomes an Investigation Capsule: the original run, the related logs and graphs, the conditions to reproduce it, and first hypotheses.',
+    overview:'Each failure becomes an Investigation Capsule: the test conditions and the evidence. An AI agent suggests possible causes, experiments check them in a simulator, and the developer receives a handoff with the evidence and the steps to reproduce it.',
     keys:[
-      ['The architecture','S3 stores each failure, Step Functions waits for a developer’s approval before anything reruns, and AWS Batch reruns the test on GPUs. It plugs into SIMPHERA, which already runs on AWS.'],
-      ['Research behind every choice','I led the research and tied each feature to a source, from vehicle black-box rules (NHTSA EDR) to ROS 2 snapshot recording and studies on simulator nondeterminism.'],
-      ['Black-box recording','Keep only the last few seconds of messages in memory, and save them when a failure happens. Recording everything is too big; recording nothing misses the failure.'],
-      ['Nothing gets overwritten','The original snapshot never changes. When the receiving engineer asks for more data, the sender checks permissions and adds a new revision.'],
-      ['Replay it, then test the cause','I built this replay prototype. A car cuts in and the braking test ends in a collision. The same failure replays in esmini, a lightweight simulator, at the same collision time. Swap only the planning module, and the collision is gone.'],
-      ['A workspace for the next engineer','I built the web screens: an inbox of received failures, then steps for reproducing, diagnosing, testing, and handing off, with the signals on one shared time axis.'],
+      ['From one simulator to another','I wrote a Python tool that turns a run recorded in CARLA, an Unreal Engine-based simulator, into a scene for esmini, a lightweight one. CARLA’s coordinates are left-handed and esmini’s are right-handed, so it converts positions and angles too.'],
+      ['Replay the crash, then find the cause','The replay puts the recorded conditions back, such as slower braking or a hidden car, then removes them one at a time. If the crash disappears, that condition mattered.'],
+      ['An AI agent that has to show evidence','The agent picks which experiments to run and explains the result, but code decides the conclusion from the experiment numbers. Answers with made-up numbers or citations are sent back.'],
+      ['Bedrock and IAM','I connected the agent to Amazon Bedrock, limited its IAM role to Anthropic models, and made it wait when it reached the request quota.'],
+      ['A workspace for the next engineer','I built web screens for the test team and the developers, with a chat agent beside the case and a button that replays the crash on the developer’s own PC.'],
+      ['Research behind every choice','I led the research and tied features to sources, from vehicle black-box rules (NHTSA EDR) to studies on simulator nondeterminism.'],
     ],
     feedback:'Class feedback: reviewing a failure well and taking it over are different goals, so they need different measures of success.',
     change:'We judged the handoff by the person receiving it: can they reproduce the failure and choose the next test? I rebuilt the demo screens around those steps.',
-    result:'In the demo, a failed braking test replays on a laptop at the same collision time, in 3 of 3 runs.',
-    stats:[['3 of 3','laptop replays matched','same collision time, 12.4 s'],['1','module swapped','and the collision is gone'],['0','runs without approval','developers stay in charge']],
-    reflection:`We pivoted several times inside the same theme, and each pivot widened what I understood. Ending up in self-driving software, a field I’d never touched, was the most interesting part. Besides leading the research, I built the replay prototype and the engineer workspace. What I’m proudest of is pinning down exactly where engineers get stuck in a handoff, and building the solution outward from that one point.`,
-    links:[] },
+    result:'All 20 target crashes recorded in CARLA happened again in esmini on a local PC, each within 0.025 seconds of the original.',
+    stats:[['20 of 20','crashes replayed','within 0.025 s of the original'],['73 s','from failure to handoff','average of 18 cases'],['$0.22','AI cost per case','model cost only']],
+    reflection:`We pivoted several times inside the same theme, and each pivot widened what I understood. Ending up in self-driving software, a field I’d never touched, was the most interesting part. Our tests cover only two kinds of scenes, so the next step would be real customer data. What I’m proudest of is pinning down exactly where engineers get stuck in a handoff, and building the solution outward from that one point.`,
+    links:[['Code','https://github.com/yoonju04/cloud_based']] },
 
   { id:'pinch', title:'Pinch', kind:'applied ai', icon:ASSETS+'pinch-icon.png',
     category:'Applied AI · Course project', tagline:'Recipes you can trust, straight from short cooking videos.', tags:'Web app · LLM pipeline · Product design',
@@ -302,7 +302,7 @@ const PROJECTS = [
 ];
 const SKILLS = [
   ['Programming',['TypeScript','Python','React Native (Expo)','Next.js','FastAPI']],
-  ['Cloud & AI',['AWS (S3, Step Functions, Batch)','PostgreSQL','OpenAI API','Whisper']],
+  ['Cloud & AI',['AWS (Bedrock, IAM)','PostgreSQL','OpenAI API','Whisper']],
   ['Product & Design',['PRDs','User flows','Figma','Cost modeling']],
   ['Tools',['Jira','GitHub Actions','EAS Build','Claude Code']],
 ];
