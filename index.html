@@ -211,7 +211,7 @@ const INTRO = {
 const PROJECTS = [
   { id:'decisionbridge', title:'AI-Assisted Crash Replay & Analysis Platform', kind:'ai agents · simulation', icon:ASSETS+'decisionbridge-icon.svg',
     category:'Cloud computing · Course project', tagline:'Turning a failed self-driving simulation into a case the next engineer can replay.', tags:'AI agent · Simulation tools · Working demo',
-    role:'Research lead & simulation/AI engineer', when:'Oct – Dec 2026', team:'2 engineers', stack:'Python · esmini · Amazon Bedrock',
+    role:'Simulation & AI engineer', when:'Oct – Dec 2026', team:'2 engineers', stack:'Python · esmini · Amazon Bedrock',
     platform:'Web workspace + simulation tools, demo on AWS',
     tools:[['Simulation','esmini · OpenSCENARIO · CARLA recordings'],['AI agent','Amazon Bedrock (Claude Opus 4.6) · IAM'],['Demo','Python · FastAPI · Next.js · pytest']],
     lead:'When a self-driving simulation fails, our platform helps the next engineer replay the crash on their own PC, find its cause, and take over. It was a course project where we played AWS solutions architects, with dSPACE as our case client. I led the research and built the crash replay, the AI investigation agent, and the web workspace. My teammate built most of the AWS infrastructure, and I connected Amazon Bedrock and its IAM permissions.',
@@ -235,7 +235,7 @@ const PROJECTS = [
 
   { id:'pinch', title:'Pinch', kind:'applied ai', icon:ASSETS+'pinch-icon.png',
     category:'Applied AI · Course project', tagline:'Recipes you can trust, straight from short cooking videos.', tags:'Web app · LLM pipeline · Product design',
-    role:'PM & designer', when:'Oct – Dec 2026', team:'2 engineers', stack:'Figma · Node.js · GPT-4.1',
+    role:'Product manager & AI developer', when:'Oct – Dec 2026', team:'2 engineers', stack:'Figma · Node.js · GPT-4.1',
     platform:'Web app (live demo)',
     tools:[['Design','Figma · 14 screens · PRD · cost model'],['AI pipeline','Node.js · Whisper · frame OCR · GPT-4.1 (strict JSON)'],['Evaluation','25-video hand-labeled English set · few-shot retrieval']],
     lead:'Paste a link to a short cooking video (like YouTube Shorts), and Pinch writes out the recipe: every ingredient and how much of it. Short videos often skip the amounts, so Pinch labels each one: shown on screen, said out loud, or estimated by AI. I owned the product and designed all 14 screens. On our 25-video English test set, Pinch finds 89% of the ingredients.',
@@ -258,7 +258,7 @@ const PROJECTS = [
 
   { id:'haedal', title:'Otter Half', kind:'couple app', icon:ASSETS+'haedal-icon.png',
     category:'Mobile app · Team project', tagline:'An otter that keeps long-distance couples in sync.', tags:'iOS & Android · React Native · Shipped',
-    role:'UX/Frontend lead', when:'Sep 2026 – now', team:'4 people · 2 engineers', stack:'React Native · TypeScript',
+    role:'Frontend lead', when:'Sep 2026 – now', team:'4 people · 2 engineers', stack:'React Native · TypeScript',
     platform:'iOS (App Store) · Android (Google Play)',
     tools:[['App','Expo · React Native · TypeScript'],['Sign-in & push','Apple · Kakao · Google · deep-linked push'],['Shipping','EAS Build · GitHub Actions (team CI)']],
     lead:'A couple app for long-distance partners, often in different time zones. An otter companion shows your partner’s local time and gives you small things to do together, like daily missions, voice messages, and sharing your mood. I led the front end and connected the team’s design, backend, and workflow. Shipped to the App Store (as “Otter Half”, Nov 2026) and Google Play, in Korean and English.',
@@ -301,13 +301,14 @@ const PROJECTS = [
     links:[['Code','https://github.com/jsubin2466/hackaton_skillgate']] },
 ];
 const SKILLS = [
-  ['Programming',['TypeScript','Python','React Native (Expo)','Next.js','FastAPI']],
-  ['Cloud & AI',['AWS (Bedrock, IAM)','PostgreSQL','OpenAI API','Whisper']],
-  ['Product & Design',['PRDs','User flows','Figma','Cost modeling']],
-  ['Tools',['Jira','GitHub Actions','EAS Build','Claude Code']],
+  ['Languages',['TypeScript','Python','C++','SQL']],
+  ['Frameworks & Runtime',['React Native (Expo)','Next.js','FastAPI','Node.js']],
+  ['Cloud & AI',['Amazon Bedrock','AWS IAM','OpenAI API','Whisper']],
+  ['Design & Tools',['Figma','PRDs','Cost modeling','Git','EAS Build']],
 ];
 const FACTS = [
-  ['education','Software Engineering (transferred from Civil Engineering), Kookmin University (South Korea) · expected Feb 2028'],
+  ['education','Bachelor’s Degree in Software Engineering, Kookmin University (South Korea) · expected Feb 2028'],
+  ['program','Global PBL Program, Kookmin University · project-based learning in software development and AI · Irvine, CA · Sep 2026 – Feb 2027'],
   ['research','Undergraduate research assistant, Smart Building BIM Lab · BIM for smart buildings with Revit and Dynamo · Feb – Aug 2025'],
   ['certification','SQL Developer (SQLD), a Korean nationally accredited SQL certification · Korea Data Agency · 2026'],
   ['languages','Korean (native) · English'],
