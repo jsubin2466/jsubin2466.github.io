@@ -122,6 +122,9 @@
   .shots.one{grid-template-columns:1fr}
   .shots img{display:block;width:100%;height:auto;border:1px solid rgba(22,22,22,.15)}
   .shots figcaption{margin-top:8px;font-size:14px}
+  .nodes{grid-column:1/-1;display:grid;gap:24px;margin-top:8px}
+  .nodes img{display:block;width:100%;height:auto;border:1px solid rgba(22,22,22,.15)}
+  .nodes figcaption{margin-top:8px;font-size:14px}
   .shots-note{margin-top:12px;font-size:14px;color:var(--muted)}
   .sec{display:grid;grid-template-columns:200px 1fr;gap:24px;margin-top:30px;padding-top:28px;border-top:1px solid rgba(22,22,22,.2)}
   .sec h3{font-size:22px;font-weight:500;letter-spacing:-.02em}
@@ -233,6 +236,28 @@ const PROJECTS = [
     reflection:`We pivoted several times inside the same theme, and each pivot widened what I understood. Ending up in self-driving software, a field I’d never touched, was the most interesting part. Our tests cover only two kinds of scenes, so the next step would be real customer data. What I’m proudest of is pinning down exactly where engineers get stuck in a handoff, and building the solution outward from that one point.`,
     links:[['Code','https://github.com/yoonju04/cloud_based']] },
 
+  { id:'pavilion', title:'Parametric Korean Pavilion', kind:'3d automation', icon:ASSETS+'pavilion-icon.svg',
+    category:'3D modeling · Course project', tagline:'Change one number, and the whole pavilion rebuilds itself.', tags:'3D modeling · Automation · Dynamo',
+    role:'3D modeling with Dynamo', when:'Mar – Jun 2025', part:'Entire upper section: roof tiles, finial, upper columns', stack:'Dynamo',
+    platform:'Parametric 3D model', showOnMain:true,
+    tools:[['3D automation','Dynamo'],['Shapes','Polygons, lofts, unions, trims'],['Placement','Angle formula and rotation']],
+    lead:'When engineers share one building design, a single change forces many others. This pavilion is an example of making that shared work easier: change the number of sides, and the roof, columns, floor, railings, and stairs follow. I automated the entire upper section.',
+    shots:[['pavilion-variants.jpg','One model, with only the number of sides changed.']],
+    problem:'In building design, many engineers work from the same drawing. When one part changes, everything connected to it has to change too, and redrawing it all by hand is slow and easy to get wrong.',
+    overview:'We chose a traditional Korean pavilion because it is symmetrical and mixes many shapes. Instead of drawing each part, the model describes how the parts depend on the number of sides, so one new number rebuilds the whole pavilion.',
+    keys:[
+      ['One number drives the model','Dividing 360° by the number of sides gives the angle for every corner. The parts read their positions from that formula instead of fixed coordinates.'],
+      ['A roof that changes shape','I built the roof on a polygon with the same number of sides, so its faces and tiles are laid out again whenever the number changes.'],
+      ['Columns that place themselves','I modeled one column and rotated it to every corner, so both the number of columns and their positions follow the design.'],
+    ],
+    nodes:[['pavilion-nodes-roof.jpg','Part of the roof graph: polygons set the roof’s outline, and points along their edges become rows of tiles.'],['pavilion-nodes-columns.jpg','The column graph: ① model one column, ② rotate it around the center to every corner.']],
+    feedback:'My first roof tiles were plain cylinders, and they did not look like tiles.',
+    change:'I overlapped two cylinders and cut one with the other to get the curved shape of a real roof tile.',
+    result:'The roof looks like a traditional tiled roof and still rebuilds itself when the number of sides changes.',
+    stats:[['1','number changes the whole model','the number of sides'],['360° ÷ n','places every column','n is the number of sides'],['5 parts','update together','roof, columns, floor, railings, stairs']],
+    reflection:'Automation made the design easy to change, but it did not solve everything. As the graph grew, it became harder to follow and to find errors, and only one person could edit it at a time. Making shared work easier between engineers is the same problem I came back to in the AI Handoff Agent.',
+    links:[] },
+
   { id:'pinch', title:'Pinch', kind:'applied ai', icon:ASSETS+'pinch-icon.png',
     category:'Applied AI · Course project', tagline:'Recipes you can trust, straight from short cooking videos.', tags:'Web app · LLM pipeline · Product design',
     role:'Product manager & AI developer', when:'Oct – Dec 2026', team:'2 engineers', stack:'Figma · Node.js · GPT-4.1',
@@ -317,6 +342,8 @@ const FACTS = [
 const pad = n => String(n).padStart(2,'0');
 const ext = (href,label,cls) => `<a${cls?` class="${cls}"`:''} href="${href}" target="_blank" rel="noopener">${label}</a>`;
 const linkHTML = (l,cls='btn') => ext(l[1], l[0]+' ↗', cls);
+const shotsHTML = p => p.shots ? `<div class="shots${p.shots.length===1?' one':''}">${p.shots.map(([f,c])=>`<figure><a href="${ASSETS+f}" target="_blank" rel="noopener"><img src="${ASSETS+f}" alt="${p.title}: ${c}"></a><figcaption>${c}</figcaption></figure>`).join('')}</div>${p.shotsNote?`<p class="shots-note">${p.shotsNote}</p>`:''}` : '';
+const nodesHTML = p => p.nodes ? `<div class="nodes">${p.nodes.map(([f,c])=>`<figure><a href="${ASSETS+f}" target="_blank" rel="noopener"><img src="${ASSETS+f}" alt="Dynamo nodes. ${c}" loading="lazy"></a><figcaption>${c}</figcaption></figure>`).join('')}</div>` : '';
 const field = (k,v) => `<div><span class="lab">${k}</span>${v}</div>`;
 const ctas = (withMail) => `<a class="btn primary" href="${ME.resume}" target="_blank" rel="noopener">Resume (PDF) ↗</a>`
   + (withMail ? `<a class="btn" href="mailto:${ME.email}">${ME.email}</a>` : '')
@@ -341,8 +368,8 @@ PROJECTS.forEach((p,i) => sheets.push({ id:p.id, cls:i%2?'white':'', label:p.tit
     <div><span class="lab">(${pad(i+1)}) · ${p.category}</span><h2 class="big">${p.title}</h2><p class="tag">${p.tagline}</p></div>
     <img class="icon" src="${p.icon}" alt="" width="84" height="84">
   </div>
-  <div class="meta">${field('role',p.role)}${field('when',p.when)}${field('team',p.team)}${field('built with',p.stack)}</div>
-  <p class="lead mid">${p.lead}</p>
+  <div class="meta">${field('role',p.role)}${field('when',p.when)}${p.part?field('my part',p.part):field('team',p.team)}${field('built with',p.stack)}</div>
+  <p class="lead mid">${p.lead}</p>${p.showOnMain?shotsHTML(p):''}
   <div class="body">${field('feedback',`<p>${p.feedback}</p>`)}${field('change',`<p>${p.change}</p>`)}${field('result',`<p><span class="mark">${p.result}</span></p>`)}</div>
   <div class="more"><button class="btn dark" type="button" data-case="${i}">Read case study →</button>${p.links.map(l=>linkHTML(l)).join('')}</div>` }));
 
@@ -390,17 +417,16 @@ let opener = null;
 const baHTML = p => (p.beforeAfter && p.beforeAfter.length)
   ? `<div class="ba">${p.beforeAfter.map(([k,src,cap])=>`<figure><img src="${src}" alt="${k}: ${cap}" loading="lazy"><figcaption><b>${k}</b>${cap}</figcaption></figure>`).join('')}</div>`
   : '';
-const shotsHTML = p => p.shots ? `<div class="shots${p.shots.length===1?' one':''}">${p.shots.map(([f,c])=>`<figure><a href="${ASSETS+f}" target="_blank" rel="noopener"><img src="${ASSETS+f}" alt="${p.title}: ${c}"></a><figcaption>${c}</figcaption></figure>`).join('')}</div>${p.shotsNote?`<p class="shots-note">${p.shotsNote}</p>`:''}` : '';
 function caseHTML(p,i){
   return `<div class="cbar"><button id="cclose" type="button">← Back</button><span>(${pad(i+1)}) / ${pad(PROJECTS.length)}</span><button id="cnext" type="button">Next project →</button></div>
   <header class="chead"><div><span class="ccat">${p.category}</span><h2 class="big">${p.title}</h2><p class="ctag">${p.tagline}</p></div><img class="cicon" src="${p.icon}" alt=""></header>
   <div class="cline">${p.tags}</div>
-  <div class="info">${field('platform',p.platform)}${field('role',p.role)}${field('timeline',p.when)}${field('team',p.team)}</div>
+  <div class="info">${field('platform',p.platform)}${field('role',p.role)}${field('timeline',p.when)}${p.part?field('my part',p.part):field('team',p.team)}</div>
   <div class="tools">${p.tools.map(t=>field(t[0].toLowerCase(),t[1])).join('')}</div>
   ${shotsHTML(p)}
   <section class="sec"><h3><b>01</b>Problem</h3><p class="txt">${p.problem}</p></section>
   <section class="sec"><h3><b>02</b>Overview</h3><p class="txt">${p.overview}</p></section>
-  <section class="sec"><h3><b>03</b>Key points</h3><div class="keys">${p.keys.map((k,j)=>`<div class="key"><i>${pad(j+1)}</i><h4>${k[0]}</h4><p>${k[1]}</p></div>`).join('')}</div></section>
+  <section class="sec"><h3><b>03</b>Key points</h3><div class="keys">${p.keys.map((k,j)=>`<div class="key"><i>${pad(j+1)}</i><h4>${k[0]}</h4><p>${k[1]}</p></div>`).join('')}${nodesHTML(p)}</div></section>
   <section class="sec"><h3><b>04</b>Feedback loop</h3><div><div class="loop3">${field('feedback',`<p>${p.feedback}</p>`)}${field('change',`<p>${p.change}</p>`)}${field('result',`<p><span class="mark">${p.result}</span></p>`)}</div>${baHTML(p)}</div></section>
   <section class="sec"><h3><b>05</b>Results</h3><div class="stats">${p.stats.map(x=>`<div class="stat"><strong>${x[0]}</strong><span>${x[1]}</span><small>${x[2]}</small></div>`).join('')}</div></section>
   <section class="sec"><h3><b>06</b>Reflection</h3><p class="txt">${p.reflection}</p></section>
